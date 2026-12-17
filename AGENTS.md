@@ -67,7 +67,7 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 
 | Run | Prompt | Its job | Takes | Never |
 |---|---|---|---|---|
-| Coach | `prompts/coach.md` | Once a week: writes that week's two lessons and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
+| Coach | `prompts/coach.md` | Twice a week: writes the next lesson, so two a week, and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
 | Data | `prompts/data.md` | Only when there is new data: takes it in, checks it, analyses it and shows it as charts and findings | R (run: data), A | Commit GPS or personal details. Diagnose pain |
 | Maintain | `prompts/maintain.md` | Once a week: code, checks, iPhone and accessibility, speed, docs, and the agent system itself | R (run: maintain), M | Change what content means: facts, the plan, lessons, findings |
 

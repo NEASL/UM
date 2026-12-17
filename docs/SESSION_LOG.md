@@ -26,3 +26,8 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - A commit-msg hook now cleans every message. make push and make check stop a push that still has such a line.
 - Added make anything-new: a scheduled run with nothing to do stops at once. Coach and maintain run weekly.
 - Tested the whole start of a run in a fresh copy: new data from the owner, the hooks and the checks.
+
+## Run 004 · maintain · 22 weeks to go
+
+- Coach runs twice a week now and writes one lesson each time, so the runner still gets two lessons a week.
+- Data runs once a week and maintain runs once a week. The coach and data runs stop at once when there is nothing to do.
