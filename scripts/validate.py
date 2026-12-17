@@ -114,6 +114,7 @@ REQUIRED = [
     "site/assets/css/style.css",
     "site/assets/js/main.js",
     "site/assets/js/theme.js",
+    "site/assets/js/lib/views.js",
     "site/data/race.json",
     "site/data/plan.json",
     "site/data/syllabus.json",
@@ -217,6 +218,10 @@ class PageParser(HTMLParser):
         self.lang = ""
         self.button: dict | None = None
         self.problems: list[str] = []
+        self.views: dict[str, str] = {}  # section id: the id of its view (data-view)
+        self.tabs: list[str] = []  # the links in <nav class="tabs">, the one menu
+        self.in_tabs = False
+        self.preloads: list[str] = []  # fonts in <link rel="preload" as="font">
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -230,6 +235,13 @@ class PageParser(HTMLParser):
             self.lang = a.get("lang", "")
         if tag == "section" and "id" in a:
             self.sections.append(a["id"])
+            self.views[a["id"]] = a.get("data-view") or ""
+        if tag == "nav" and "tabs" in (a.get("class") or "").split():
+            self.in_tabs = True
+        if tag == "a" and self.in_tabs:
+            self.tabs.append(a.get("href") or "")
+        if tag == "link" and a.get("rel") == "preload" and a.get("as") == "font":
+            self.preloads.append(a.get("href") or "")
         if tag == "article" and "id" in a:
             self.articles.append(a["id"])
         if tag == "meta" and "name" in a:
@@ -252,6 +264,8 @@ class PageParser(HTMLParser):
             self.button["text"] += data.strip()
 
     def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_tabs = False
         if tag == "button" and self.button is not None:
             if not (self.button["label"] or self.button["text"]):
                 self.problems.append(f"index.html:{self.button['line']}: <button> needs text or aria-label")
@@ -294,9 +308,36 @@ def check_html() -> None:
         last = marks[2]
     for key, value, line in p.refs:
         check_reference(f"index.html:{line}", key, value, SITE, set(p.ids))
+    check_views(p)
+    fonts = sorted(f.name for f in (SITE / "assets" / "fonts").glob("*.woff2"))
+    if sorted(Path(href).name for href in p.preloads) != fonts:
+        fail('index.html: preload the font file: <link rel="preload" as="font" href="assets/fonts/...">')
     robots = (SITE / "robots.txt").read_text(encoding="utf-8")
     if "Disallow: /" not in robots:
         fail("site/robots.txt must block search engines (Disallow: /)")
+
+
+MAX_VIEWS = 5
+
+
+def check_views(p: PageParser) -> None:
+    """The page shows one view at a time (lib/views.js). docs/DESIGN_SYSTEM.md, "Navigation"."""
+    order: list[str] = []
+    for sid in p.sections:
+        view = p.views.get(sid, "")
+        if not view:
+            fail(f'index.html: section {sid} needs data-view="<view id>" (docs/DESIGN_SYSTEM.md, Navigation)')
+        elif view not in order:
+            order.append(view)
+    if len(order) > MAX_VIEWS:
+        fail(f"index.html: {len(order)} views. Keep it to {MAX_VIEWS} or fewer")
+    for view in order:
+        first = next(sid for sid in p.sections if p.views.get(sid) == view)
+        if view != first:
+            fail(f"index.html: view '{view}' must take the id of its first section, '{first}'")
+    wanted = sorted(f"#{view}" for view in order)
+    if sorted(p.tabs) != wanted:
+        fail(f'index.html: <nav class="tabs"> needs exactly one link per view, {wanted}. Found {p.tabs}')
 
 
 def check_reference(where: str, key: str, value: str, base: Path, ids: set[str]) -> None:
@@ -332,6 +373,7 @@ CONTRAST = [  # (foreground, background, minimum)
     ("text", "surface", 4.5),
     ("text", "surface-2", 4.5),
     ("text", "warn-soft", 4.5),
+    ("text", "accent-soft", 4.5),
     ("muted", "bg", 4.5),
     ("muted", "surface", 4.5),
     ("muted", "surface-2", 4.5),
@@ -395,6 +437,7 @@ def check_css() -> None:
     stack = re.search(r"--font:\s*([^;]+);", css)
     if not stack or not stack.group(1).strip().startswith(f'"{font}"'):
         fail(f'style.css: --font must start with "{font}" (docs/DESIGN_SYSTEM.md)')
+    check_type_and_space(rest)
     for url in re.findall(r"url\(\"?([^\")]+)\"?\)", css):
         check_reference("style.css", "src", url, SITE / "assets" / "css", set())
     for theme, i in (("light", 0), ("dark", 1)):
@@ -410,6 +453,49 @@ def check_css() -> None:
         for colour in re.findall(r"#[0-9A-Fa-f]{6}\b", (SITE / name).read_text(encoding="utf-8")):
             if colour.upper() not in allowed:
                 fail(f"{name}: colour {colour} is not a design token")
+
+
+MAX_SIZES = 6
+MAX_WEIGHTS = 3
+SPACE_PROPS = re.compile(r"(?<![a-z-])(margin|padding|gap|row-gap|column-gap)(-[a-z-]+)?\s*:\s*([^;}]+)")
+
+
+def check_type_and_space(css: str) -> None:
+    """One type scale (at most 6 sizes), at most 3 weights, and space in steps of 4 px."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"@font-face\s*{[^}]*}", "", css)
+    doc = (DOCS / "DESIGN_SYSTEM.md").read_text(encoding="utf-8")
+    sizes = {name: value.strip() for name, value in re.findall(r"--size-([a-z-]+):\s*([^;]+);", css)}
+    if not sizes or len(sizes) > MAX_SIZES:
+        fail(f"style.css: the type scale has {len(sizes)} --size-* tokens. Keep 1 to {MAX_SIZES}")
+    doc_sizes = {
+        name: value.replace("`", "").replace(" ", "")
+        for name, value in re.findall(r"^\| `--size-([a-z-]+)` \| ([^|]+) \|", doc, re.M)
+    }
+    if doc_sizes != {name: value.replace(" ", "") for name, value in sizes.items()}:
+        fail("style.css: the --size-* tokens do not match the type scale table in docs/DESIGN_SYSTEM.md")
+    for value in re.findall(r"(?<![a-z-])font-size:\s*([^;}]+)", css):
+        m = re.fullmatch(r"var\(--size-([a-z-]+)\)", value.strip())
+        if not m or m.group(1) not in sizes:
+            fail(f"style.css: font-size: {value.strip()}. Use a token of the type scale, var(--size-...)")
+    weights = dict(re.findall(r"--weight-([a-z-]+):\s*(\d+);", css))
+    if len(set(weights.values())) > MAX_WEIGHTS:
+        fail(f"style.css: {len(set(weights.values()))} font weights. Keep it to {MAX_WEIGHTS}")
+    for value in re.findall(r"(?<![a-z-])font-weight:\s*([^;}]+)", css):
+        m = re.fullmatch(r"var\(--weight-([a-z-]+)\)", value.strip())
+        if not m or m.group(1) not in weights:
+            fail(f"style.css: font-weight: {value.strip()}. Use a weight token, var(--weight-...)")
+    space = {int(n): int(v) for n, v in re.findall(r"--space-(\d+):\s*(\d+)px;", css)}
+    doc_space = {int(n): int(v) for n, v in re.findall(r"`--space-(\d+)` \| (\d+) px", doc)}
+    if not space or space != doc_space:
+        fail("style.css: the --space-* tokens do not match the space table in docs/DESIGN_SYSTEM.md")
+    for name, _, value in SPACE_PROPS.findall(css):
+        for px in re.findall(r"(-?\d*\.?\d+)px", value):
+            if float(px) % 4:
+                fail(f"style.css: {name}: {value.strip()}. Space goes in steps of 4 px: use --space-*")
+    for px in space.values():
+        if px % 4:
+            fail(f"style.css: a --space-* token is {px} px. Space goes in steps of 4 px")
 
 
 # 4. JavaScript --------------------------------------------------------------------------------
@@ -428,6 +514,8 @@ def check_js() -> None:
         for call in re.findall(r"fetch\(\s*([`'\"][^`'\"]*)", code):
             if not call[1:].startswith("data/"):
                 fail(f"{name}: fetch() may only load files from data/")
+        if re.search(r"font-?(size|weight)", code, re.I):
+            fail(f"{name}: set text sizes and weights in style.css with the type tokens, not in code")
         if "innerHTML" in code or "eval(" in code:
             fail(f"{name}: do not use innerHTML or eval. Use the helpers in lib/dom.js")
         if "localStorage" in code and script.name not in ("store.js", "theme.js"):
