@@ -27,3 +27,9 @@ Each entry: **Problem**, **Fix**, **Remember**.
 - **Problem:** Three goal tiles in a grid with `1fr` columns grew wider than a 360 px screen because of their long numbers.
 - **Fix:** Columns are `minmax(0, 1fr)` and the goal time uses `clamp()` for its size.
 - **Remember:** Test every new part at 360 px wide. Grid columns with text inside need `minmax(0, 1fr)`.
+
+## The first deploy failed: Pages was not turned on
+
+- **Problem:** The check job passed, but the deploy job stopped with "Get Pages site failed". GitHub Pages was not yet set to build from GitHub Actions.
+- **Fix:** The owner sets repo settings, Pages, Source to "GitHub Actions". Then run the workflow again from the Actions tab, or push again.
+- **Remember:** The deploy needs that setting. An agent cannot change it. Also keep the actions on their newest main version: an old one gave a warning about Node.js 20.
