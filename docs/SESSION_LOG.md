@@ -11,3 +11,11 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - Checked the race facts on the official website. The start time and the course for 2027 are not out yet.
 - The first deploy stopped: Pages must be set to build from GitHub Actions (see docs/ISSUES.md).
 - Next: the coach run writes lesson 1. The data run waits for the first export.
+
+## Run 002 · maintain · 22 weeks to go
+
+- Made the plan gentler after a break: long runs of 8, 12, 18, 25 and 32 km, and easy runs only in January.
+- Planned 44 lessons, two a week, mixing science, mindset and practice, with one lesson template that make check enforces.
+- Took all tracking out of the page: no clock, no tick boxes. The iPhone layout was checked from 320 px wide.
+- Added make start (newest main, changes since the last run, checks, next tasks) and a pre-push hook that runs make check.
+- Wrote the voice guide, the chart plan for the runner's data, and the rule that every run improves the agent system.

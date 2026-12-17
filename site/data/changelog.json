@@ -1,3 +1,14 @@
 [
-  { "n": 1, "weeks_to_go": 22, "title": "The site is live: countdown, race facts, the plan and the list of lessons", "link": "#top" }
+  {
+    "n": 1,
+    "weeks_to_go": 22,
+    "title": "The site is live: countdown, race facts, the plan and the list of lessons",
+    "link": "#top"
+  },
+  {
+    "n": 2,
+    "weeks_to_go": 22,
+    "title": "A gentler start in January, and a plan for 44 lessons: two a week",
+    "link": "#guide"
+  }
 ]

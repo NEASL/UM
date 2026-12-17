@@ -3,13 +3,16 @@ PYTHON ?= python3
 RUFF_VERSION := 0.17.7
 RUN ?=
 
-.PHONY: help setup serve check next status push
+.PHONY: help start setup serve check next status push
 
 help: ## Show the commands
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-7s %s\n", $$1, $$2}'
 
+start: setup ## Start a run: newest main, changes since the last run, checks, next tasks. RUN=coach, data or maintain
+	@cd scripts && $(PYTHON) start.py $(RUN)
+
 setup: ## Install the check tool (ruff). Run once per session
-	@$(PYTHON) -m pip install --quiet "ruff==$(RUFF_VERSION)"
+	@PIP_ROOT_USER_ACTION=ignore $(PYTHON) -m pip install --quiet --disable-pip-version-check "ruff==$(RUFF_VERSION)"
 	@echo "ruff $(RUFF_VERSION) is installed."
 
 serve: ## Preview the site at http://localhost:8000
@@ -24,7 +27,7 @@ check: ## Run every check. The deploy runs the same checks
 	@echo "Repository:"
 	@cd scripts && $(PYTHON) validate.py
 
-next: ## Show the next tasks: make next RUN=coach, RUN=data or RUN=maintain
+next: ## Show the next tasks again: RUN=coach, data or maintain
 	@cd scripts && $(PYTHON) next.py $(RUN)
 
 status: ## Rewrite docs/STATUS.md

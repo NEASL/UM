@@ -63,7 +63,7 @@ The full checklist is `prompts/data.md`. In short:
 3. **Take it in.** Add the activities to `personal/activities.csv` with a script. No duplicates.
 4. **Log it.** One row per file in `docs/DATA_LOG.md`.
 5. **Analyse.** Compare with the plan month. Compute every number with a script.
-6. **Show it.** Weekly totals in `site/data/training.json`, findings in the `analysis` section (template in `docs/CONTENT_GUIDE.md`).
+6. **Show it.** Weekly totals in `site/data/training.json`, then the charts and findings in the `analysis` section, as `docs/CONTENT_GUIDE.md` describes.
 
 ## Paces and times
 

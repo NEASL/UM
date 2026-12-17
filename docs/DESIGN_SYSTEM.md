@@ -2,7 +2,7 @@
 
 This design is locked. A new colour, font, size or layout needs the owner's yes. `make check` compares this file with `site/assets/css/style.css`.
 
-The feel: calm, clear, friendly. Big numbers, plenty of space, one readable font, soft cards. It reads well on a phone in one hand.
+The feel: calm, clear, friendly. Big numbers, plenty of space, one readable font, soft cards. It is made for an iPhone in one hand first, then a tablet, then a desktop.
 
 ## Colours
 
@@ -16,8 +16,8 @@ Every colour is a token in the block between `/* tokens:start */` and `/* tokens
 | `--text` | `#1A1F22` | `#E8EAE8` | Main text |
 | `--muted` | `#566065` | `#9DA6A9` | Second level text: labels, notes |
 | `--rule` | `#E2E0DA` | `#2A3034` | Lines and card borders |
-| `--control` | `#7B8589` | `#76818A` | Borders of tick boxes, chart bars, dashed boxes |
-| `--accent` | `#2B6A6E` | `#7FC0BA` | Links, "now", ticked boxes, main goal |
+| `--control` | `#7B8589` | `#76818A` | Borders of buttons, chart bars, dashed boxes |
+| `--accent` | `#2B6A6E` | `#7FC0BA` | Links, "now", the main goal, lesson kinds |
 | `--accent-soft` | `#E2EEEC` | `#1D2D2D` | Fill behind accent text |
 | `--on-accent` | `#FFFFFF` | `#0E1A1A` | Text and marks on an accent fill |
 | `--warn` | `#8A4A06` | `#F0B46B` | Warnings and "late" |
@@ -79,7 +79,8 @@ Use these classes. A new part needs the owner's yes.
 | Card | `card`, `card-head`, `card-title` | White box with a soft shadow |
 | Badge | `badge`, `badge warn`, `badge quiet` | Small round label |
 | Stats | `stats`, `stat` | Rows on a phone, tiles from 720 px |
-| Tick list | `ticks`, `tick`, `tick-text` | Round tick boxes, saved in the browser |
+| Rows | `rows`, `row`, `row-text` | A list of items, each with a bold title and a muted line, split by thin lines |
+| Card sub title | `card-sub` | A small title inside a card, with a line above |
 | Facts | `facts`, `fact`, `fact-note` | Race facts with a badge each |
 | Goals | `goals`, `goal`, `goal main` | Three goal tiles; goal A is `main` |
 | Chart | `chart-figure`, `chart-title`, `chart` | An SVG chart in a box |
@@ -87,8 +88,8 @@ Use these classes. A new part needs the owner's yes.
 | Callout | `callout` | A health or safety note on a warm fill |
 | Empty state | `empty`, `empty-icon` | A dashed box for "not here yet" |
 | Progress | `progress`, `progress-bar` | Lessons ready |
-| Lesson list | `module`, `lessons`, `lesson-row` | The syllabus |
-| Lesson | `lesson`, `in-short`, `try`, `lesson-sources` | A ready lesson. Template: `docs/CONTENT_GUIDE.md` |
+| Lesson list | `module` (a `details` box), `lessons`, `lesson-row`, `lesson-kind` | The syllabus. One module is open: the one you are in now |
+| Lesson | `lesson`, `in-short`, `did-you-know`, `try`, `lesson-sources`, `lesson-back` | A ready lesson. Template: `docs/CONTENT_GUIDE.md` |
 | Finding | `finding`, `in-short` | One finding from the data. Template: `docs/CONTENT_GUIDE.md` |
 | Plain list | `plain-list` | A normal list with bullets |
 
@@ -100,6 +101,15 @@ Use these classes. A new part needs the owner's yes.
 4. Labels 13 px `--muted`. Values 15 px bold `--text`, above the bar.
 5. At most two colours in one chart.
 6. The SVG has `role="img"` and an `aria-label` that says all the numbers. The same numbers are also on the page as text, in a list or a table next to the chart.
+
+## iPhone and touch
+
+- Test at 390 px wide (an iPhone) and at 320 px (the smallest). The page never scrolls sideways.
+- Everything you tap is at least 44 px high, with space around it.
+- Form fields are at least 16 px, so Safari does not zoom in when you tap them.
+- The `theme-color` tags in `index.html` use the `--bg` token, so the Safari bar matches the page. Colours in `index.html` must be tokens too.
+- `format-detection` is off, so Safari does not turn numbers into phone links.
+- The colours use `light-dark()`, which needs Safari 17.5 or newer.
 
 ## Motion and themes
 

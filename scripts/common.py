@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -92,10 +93,11 @@ class Task:
     fields: dict = field(default_factory=dict)
     line_no: int = 0
     section: str = ""
+    label: str = ""  # set for a lesson from the syllabus: its lesson id
 
     @property
     def id(self) -> str:
-        return f"{self.lane}-{self.number:03d}"
+        return self.label or f"{self.lane}-{self.number:03d}"
 
     @property
     def due(self) -> int | None:
@@ -135,9 +137,38 @@ def parse_backlog(path: Path | None = None) -> tuple[list[Task], list[str]]:
     return tasks, problems
 
 
+def weeks_text(n: int) -> str:
+    return f"{n} week to go" if n == 1 else f"{n} weeks to go"
+
+
+LESSON_DONE_WHEN = "it is live, follows the lesson template in docs/CONTENT_GUIDE.md, and make check passes"
+
+
+def lesson_tasks() -> list[Task]:
+    """Each planned lesson in site/data/syllabus.json is a task for the coach run."""
+    syllabus = read_json(DATA / "syllabus.json")
+    kinds = {k["id"]: k["title"] for k in syllabus["kinds"]}
+    tasks = []
+    for n, lesson in enumerate(syllabus["lessons"], start=1):
+        if lesson["status"] == "live":
+            continue
+        fields = {
+            "due": weeks_text(lesson["due_weeks_to_go"]),
+            "done when": LESSON_DONE_WHEN,
+        }
+        title = f"Lesson {n} · {kinds.get(lesson['kind'], lesson['kind'])} · {lesson['title']}"
+        tasks.append(Task("C", 1000 + n, False, title, fields=fields, label=lesson["id"]))
+    return tasks
+
+
+def all_tasks() -> list[Task]:
+    """The backlog tasks plus the planned lessons."""
+    return parse_backlog()[0] + lesson_tasks()
+
+
 def next_tasks(run: str, now_weeks: int | None = None) -> list[Task]:
     """Open tasks for a run, in the order the run takes them."""
-    tasks, _ = parse_backlog()
+    tasks = all_tasks()
     now_weeks = weeks_to_go() if now_weeks is None else now_weeks
     picked = []
     for rank, lane in enumerate(RUNS[run]):
@@ -157,6 +188,17 @@ def due_text(task: Task, now_weeks: int) -> str:
     if task.due > now_weeks:
         return f"LATE by {task.due - now_weeks} week(s)"
     return f"due at {task.due} weeks to go ({now_weeks - task.due} week(s) from now)"
+
+
+def owner_requests() -> list[str]:
+    """Plain lines the owner wrote under "Requests from me" that are not task lines yet."""
+    lines, inside = [], False
+    for line in (DOCS / "BACKLOG.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line == "## Requests from me"
+        elif inside and line.strip() and not line.startswith((">", "- [")):
+            lines.append(line.strip())
+    return lines
 
 
 # Session log -----------------------------------------------------------------------------
@@ -199,3 +241,33 @@ def waiting_files() -> list[str]:
         p.relative_to(RAW).as_posix() for p in sorted(RAW.rglob("*")) if p.is_file() and p.name != ".gitkeep"
     ]
     return [name for name in found if name not in logged]
+
+
+# Git -----------------------------------------------------------------------------------
+
+
+def git(*args: str) -> str:
+    """Run git in the repo and return its output, or "" if git fails."""
+    try:
+        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return result.stdout.strip()
+
+
+def changes_since_last_run() -> list[str]:
+    """Commits after the last run's log entry, with their files. Mostly what the owner added."""
+    last = git("log", "-1", "--format=%H", "--", "docs/SESSION_LOG.md")
+    if not last:
+        return []
+    out = git("log", "--reverse", "--format=@@%h %s", "--name-status", f"{last}..HEAD")
+    lines, skip = [], False
+    for line in out.splitlines():
+        if line.startswith("@@"):
+            skip = line.endswith(" Refresh status")
+            if not skip:
+                lines.append(line[2:])
+        elif line.strip() and not skip:
+            status, _, name = line.partition("\t")
+            lines.append(f"    {status} {name}")
+    return lines

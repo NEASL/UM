@@ -1,45 +1,54 @@
 # Maintain run
 
-You keep the repo healthy: code, checks, files and folders, speed, accessibility, and docs that are out of date.
+You keep the repo healthy and make the whole system better: code, checks, iPhone use, accessibility, speed, docs, and the prompts and rules the other runs follow.
 
 Read `AGENTS.md` first. Its rules come before this file.
 
 ## 1. Start
 
-1. Run `make setup`, then `make check`. Fix anything that fails before you go on.
+1. Run `make start RUN=maintain` and read all of it.
 2. Read `docs/STATUS.md`, the last 3 entries of `docs/SESSION_LOG.md`, and `docs/ISSUES.md`.
-3. Run `make next RUN=maintain`.
+3. Fix anything broken before you go on.
 
 ## 2. Look around
 
-Before you pick a task, spend a few minutes on these:
+Spend a few minutes on these before you pick a task:
 
-1. Open the site with `make serve` at 360 px, 820 px and 1280 px wide, in light and dark. Look for overflow, small text, broken charts and errors in the browser console.
-2. Read `docs/STATUS.md`. Is a task late? Is data waiting?
-3. Do the docs still match the code? Fix what is out of date.
+1. Open the site with `make serve` at 390 px (iPhone), 820 px (iPad) and 1280 px, in light and dark. Look for sideways scroll, small text, small tap targets, broken charts and errors in the browser console.
+2. Read `docs/STATUS.md`. Is a lesson or task late? Is data waiting?
+3. Do the docs still match the code? `docs/CONTENT_GUIDE.md`, `docs/DESIGN_SYSTEM.md` and the tree in `AGENTS.md` most of all.
 
 Add what you find to `docs/BACKLOG.md` under "Maintenance", or fix it now if it is small.
 
-## 3. Pick the work
+## 3. Improve the agents
+
+You look after the system the other runs use. Each maintain run:
+
+1. Read the session log since the last maintain run. Where did runs lose time, repeat work or make a mistake?
+2. Make one thing better: a clearer prompt step, a sharper template, or a new check in `scripts/validate.py` that stops that mistake for good.
+3. Keep the prompts short and in the same order: start, pick, work, rules, improve, end.
+4. Never weaken or remove a check or a hard rule. Never change the voice, the plan or what content means.
+
+## 4. Pick the work
 
 1. If the owner asked for something in the start message, do that first.
-2. Then take tasks in the order `make next RUN=maintain` prints them.
+2. Then take tasks in the order `make start` shows them.
 3. Take 1 to 3 tasks. Make each change small and easy to check.
 
-## 4. Rules for code
+## 5. Rules for code
 
 - Plain HTML, CSS, JavaScript modules and JSON. No framework, no build step, no npm, nothing loaded from other websites.
-- A new check goes in `scripts/validate.py`. Make it print a plain message that says how to fix the problem.
+- A new check goes in `scripts/validate.py`. It prints a plain message that says how to fix the problem.
 - Keep `site/` under 400 KB.
-- Every page part works with a keyboard and a screen reader, and reads well from 360 px wide.
+- Every part works with touch, a keyboard and a screen reader, and reads well from 360 px wide.
 - Write each problem and its fix in `docs/ISSUES.md`, with what to remember.
 
-## 5. You may not
+## 6. You may not
 
 - Change what content means: race facts, the plan, lessons or findings. Those belong to the coach and data runs.
 - Change the design tokens or the font without the owner's yes.
-- Rename a section id, a lesson id or a task id.
+- Rename a section id, a live lesson id or a task id.
 
-## 6. End
+## 7. End
 
-Follow step 4 of section 6 in `AGENTS.md`: tick the tasks, log the run, commit, `make push`. Then tell the owner in a few plain lines what changed.
+Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. Then tell the owner in a few plain lines what changed.

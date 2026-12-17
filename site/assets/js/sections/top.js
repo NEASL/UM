@@ -1,6 +1,6 @@
 // Section #top: the countdown and the "This week" card.
-import { amsterdamToUtc, currentPlanMonth, daysToRace, plural, weeksToGo } from "../lib/time.js";
-import { tickList } from "../lib/ticks.js";
+import { h } from "../lib/dom.js";
+import { currentPlanMonth, daysToRace, plural, weeksToGo } from "../lib/time.js";
 
 const byId = (id) => document.getElementById(id);
 
@@ -8,42 +8,48 @@ function fact(race, id) {
   return race.facts.find((f) => f.id === id);
 }
 
-function clockText(ms) {
-  if (ms <= 0) return "The race has started";
-  const minutes = Math.floor(ms / 60000);
-  const d = Math.floor(minutes / 1440);
-  const h = Math.floor((minutes % 1440) / 60);
-  const m = minutes % 60;
-  return `${plural(d, "day")} ${h} h ${String(m).padStart(2, "0")} min`;
+function row(title, text, end) {
+  return h("li", { class: "row" },
+    h("span", { class: "row-text" }, h("strong", {}, title), text ? h("span", { text }) : null),
+    end || null);
 }
 
-export function renderTop({ race, plan }) {
+export function renderTop({ race, plan, syllabus }) {
   const date = fact(race, "date").value;
   const start = fact(race, "start");
   const days = daysToRace(date);
+  const weeks = weeksToGo(days);
   const month = currentPlanMonth(plan.months, date);
 
   if (days > 0) {
     byId("top-days").textContent = days;
     byId("top-weeks").textContent = days % 7 === 0
-      ? plural(weeksToGo(days), "week")
-      : `${plural(weeksToGo(days), "week")} and ${plural(days % 7, "day")}`;
+      ? plural(weeks, "week")
+      : `${plural(weeks, "week")} and ${plural(days % 7, "day")}`;
   } else {
     byId("top-days").textContent = days === 0 ? "Today" : "Done";
     byId("top-weeks").textContent = days === 0 ? "Race day" : "The race is over. Well done.";
   }
   byId("top-phase").textContent = `Today · ${month.month} · ${month.phase}`;
-
-  const startAt = amsterdamToUtc(date, start.value);
-  const tick = () => { byId("top-clock").textContent = clockText(startAt - Date.now()); };
-  tick();
-  setInterval(tick, 30000);
+  byId("top-long").textContent = month === plan.months.at(-1) ? "Race: 42.195 km" : `${month.long_run_km} km`;
   byId("top-start-note").textContent = start.status === "confirmed"
     ? `Start at ${start.text}, Amsterdam time.`
     : `Start at ${start.text}, Amsterdam time. ${start.note}`;
 
-  byId("top-week-badge").textContent = days > 0 ? `${plural(weeksToGo(days), "week")} to go` : "Race";
-  byId("top-goal").textContent = `${month.month} goal: ${month.goal}`;
-  const items = plan.week.map((w, i) => ({ id: String(i), title: w.title, text: w.text }));
-  tickList(byId("top-ticks"), items, `week-${weeksToGo(days)}`);
+  byId("top-week-badge").textContent = days > 0 ? `${plural(weeks, "week")} to go` : "Race";
+  byId("top-goal").textContent = `${month.month}: ${month.goal}`;
+  byId("top-week").replaceChildren(...plan.week.map((w) => row(w.title, w.text)));
+
+  const kinds = Object.fromEntries(syllabus.kinds.map((k) => [k.id, k.title]));
+  const numbered = syllabus.lessons.map((lesson, i) => ({ ...lesson, n: i + 1 }));
+  // Before the first lesson is due, show the first ones. After race day, show the last ones.
+  const target = Math.min(Math.max(weeks, 0), numbered[0].due_weeks_to_go);
+  const thisWeek = numbered.filter((l) => l.due_weeks_to_go === target);
+  byId("top-lessons").replaceChildren(...(thisWeek.length ? thisWeek.map((l) => {
+    const title = l.status === "live" ? h("a", { href: `#${l.id}`, text: l.title }) : l.title;
+    const badge = l.status === "live"
+      ? h("span", { class: "badge", text: "Ready" })
+      : h("span", { class: "badge quiet", text: "Coming soon" });
+    return row(title, `Lesson ${l.n} · ${kinds[l.kind]}`, badge);
+  }) : [row("No new lessons this week", "Read one you liked again.")]));
 }

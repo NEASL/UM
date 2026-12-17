@@ -26,15 +26,15 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 ## The site
 
 13. **Plain HTML, CSS, JavaScript modules and JSON.** No framework, no build step, no npm, nothing loaded from other websites. Reason: it keeps working for years with no upkeep.
-14. **Interaction stays in the browser.** Tick boxes, done or not done, calculators. Saved in this browser only. No export, import, uploads or accounts. Reason: GitHub Pages is a static host, and nothing personal leaves the device.
+14. **No tracking on the page.** The owner will never log runs, times or ticks on the site, so there are no timers, no clock, no tick boxes and no forms. Training data comes only from the owner's exports and is shown as clean charts. Interaction is for learning: calculators, sliders, switches, saved in this browser only. No export, import, uploads or accounts. (Changed at 22 weeks to go: the first version had tick boxes and a live clock.)
 15. **Design B, "Calm Coach".** Calm colours, one readable font, big numbers, cards. Light and dark themes. Made more modern and easier to read than the first draft. See `docs/DESIGN_SYSTEM.md`.
 16. **One font: Atkinson Hyperlegible Next**, self hosted. Reason: it was made to be easy to read, it has clear figures for numbers, and it is free (SIL Open Font License).
 17. **Eight fixed sections.** Their ids never change, because links point to them.
 
 ## The plan
 
-18. **The long run grows each month: 12, 16, 21, 28, 32 km, then less in May.** The owner's first idea was 10, 20 and 30 km in January, February and March. The coach made the steps smaller and added December, a test half marathon at the end of March, a peak in April and a lighter May. Reason: a first marathon needs slow, safe growth.
-19. **Three runs a week** (easy, harder, long) and 1 or 2 gym sessions. Every third or fourth week is lighter.
+18. **The long run grows each month: 8, 12, 18, 25, 32 km, then rest in May.** The owner's first idea was 10, 20 and 30 km in January, February and March. The coach made the steps smaller, added a test half marathon at the end of March, a peak in April and a lighter May. Reason: a first marathon needs slow, safe growth. (Changed at 22 weeks to go: the owner has not run for a while and wants a gentle January, so December and January start lower.)
+19. **Three runs a week** and 1 or 2 gym sessions. January has easy runs only. The harder run starts in February. Every third or fourth week is lighter.
 20. **Goals: A 3:30 (stretch), B 3:59, C under 4:30.** The test half marathon in March decides which goal to race for.
 
 ## Writing
@@ -44,3 +44,17 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 ## The repo history
 
 22. **The first commit stays as it is.** It shows the owner's personal email as its author. The owner chose not to rewrite the history (22 weeks to go). Every later commit uses a noreply address, and `make push` stops any commit that does not.
+
+## Lessons
+
+23. **Two lessons a week, 44 in all**, from 21 weeks to go to race week. Reason: the owner wants a steady, rich syllabus. `make check` keeps it at two a week.
+24. **Three kinds of lesson, mixed: science, mindset and practice.** Science can be nerdy. Mindset gives a tool for the head. Practice is the coach's pick of what to do. Never three of one kind in a row. Reason: the owner asked for this mix.
+25. **One template for every lesson**, whatever its kind: in short, how it works, did you know, what it means for you, try this week, sources. `make check` enforces it. Reason: the same shape every time makes lessons easy to read and the voice stays the same.
+26. **The syllabus is the coach's task list.** Planned lessons are tasks; there is no copy in the backlog. Reason: one place for each thing.
+
+## The agents
+
+27. **Agents own the repo and improve the system.** Each run may sharpen a prompt, template or check. The maintain run reviews the agent system on purpose. Reason: each run should leave the next one better off.
+28. **Checks are mandatory, everywhere.** `make start` turns on a pre-push hook that runs `make check`, `make push` runs it, and the deploy runs it again. Checks and hard rules may be added, never weakened or removed. Reason: the repo is public, so a mistake must be stopped before it is pushed.
+29. **Every run starts with `make start`**, which gets the newest `main` and shows every commit since the last run. Reason: the owner adds data and requests between runs, and no run may miss them.
+30. **iPhone first.** The page is built and tested for an iPhone in one hand, then tablet and desktop.

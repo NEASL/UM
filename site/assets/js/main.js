@@ -37,7 +37,10 @@ function followSections() {
 followSections();
 loadData()
   .then((data) => {
-    for (const render of [renderTop, renderWhatsNew, renderRace, renderPlan, renderGuide]) render(data);
+    // Each section draws itself. If one fails, the others still show.
+    for (const render of [renderTop, renderWhatsNew, renderRace, renderPlan, renderGuide]) {
+      try { render(data); } catch (error) { console.error(error); }
+    }
   })
   .catch((error) => {
     console.error(error);

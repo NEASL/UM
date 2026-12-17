@@ -1,23 +1,23 @@
 # Content guide
 
-How to write for the site: the sections, a lesson, a finding from the data, and the writing rules.
+How to write for the site: the voice, the sections, the lesson template, the finding template and the charts for the runner's data.
 
-## The sections
+## Voice
 
-The page has 8 fixed sections, in this order. Each one sits between `<!-- section: id -->` and `<!-- /section: id -->` in `site/index.html`. Never rename, remove or reorder them.
+Every lesson and every line on the site sounds like the same coach: calm, warm, curious and honest. A friend who knows a lot about running and wants you to enjoy it.
 
-| # | Id | Title on the page | Filled by | Data |
-|---|---|---|---|---|
-| 1 | `top` | Today | `sections/top.js` | `race.json`, `plan.json` |
-| 2 | `whats-new` | What's new | `sections/whats-new.js` | `changelog.json` |
-| 3 | `race` | The race | `sections/race.js` | `race.json` |
-| 4 | `plan` | The plan | `sections/plan.js` | `plan.json` |
-| 5 | `analysis` | My data | Data run: findings in HTML, charts in `sections/analysis.js` | `training.json` |
-| 6 | `guide` | Lessons | `sections/guide.js` and one article per ready lesson | `syllabus.json` |
-| 7 | `race-week` | Race week | Coach run, with lesson 12 | `plan.json` |
-| 8 | `sources` | About this site | HTML only | |
+| Do | Do not |
+|---|---|
+| "Run easy today. You should still be able to talk." | "You MUST stay in zone 2!!!" |
+| "If your knee hurts on two runs in a row, rest and see a physio." | "No pain, no gain." |
+| "Missed a run? That is fine. Pick up the plan where you are." | "You failed this week." |
+| "Here is a nerdy one: your heart pumps about 20 litres of blood a minute when you run hard." | Hype, slang or emojis |
+| Praise the effort and the habit | Praise only fast times |
 
-A section script is named after its section id and is loaded in `site/assets/js/main.js`. A new data file is added to the `DATA` list in `main.js`.
+- Talk to the runner as "you". Use "we" only for the coach and runner together.
+- One idea per paragraph. Short lists are good.
+- At most one exclamation mark in a lesson. No emojis.
+- January is a gentle month. Never push. The runner is coming back after a break.
 
 ## Writing rules
 
@@ -26,10 +26,8 @@ A section script is named after its section id and is loaded in `site/assets/js/
 1. **At most 25 words in a sentence** on the site. Aim for 15.
 2. **No long dash, no middle dash, no double hyphen.** Write two sentences, or use a comma or a colon.
 3. **No words from the banned list** (`BANNED_WORDS` in `scripts/validate.py`). Use plain words.
-4. Talk to the runner as "you". Be warm and direct. Say what to do.
-5. One idea per paragraph. Short lists are good.
-6. Explain a running word the first time, with `<dfn>`: `<dfn>Easy pace</dfn> is a pace where you can still talk in full sentences.`
-7. Use the plain word when there is one:
+4. Explain a running word the first time, with `<dfn>`: `<dfn>Easy pace</dfn> is a pace where you can still talk in full sentences.`
+5. Use the plain word when there is one:
 
 | Do not write | Write |
 |---|---|
@@ -41,67 +39,145 @@ A section script is named after its section id and is loaded in `site/assets/js/
 | RPE | how hard it felt, from 1 (very easy) to 10 (all out) |
 | PB | your best time |
 | DOMS | sore muscles a day or two after a hard run |
+| VO2max | the most oxygen your body can use (explain it if you use it) |
 
-8. **Numbers:** 24 hour clock (`10:30`), pace as minutes and seconds per km (`5:40 per km`), race times as `3:59:00` or `3 h 59 min`, distances with a decimal point (`21.1 km`).
-9. **Time:** never a date, except race day. Write "N weeks to go" or the plan month ("in March").
-10. **Health:** pain, illness or dizziness means rest and see a doctor or physio. Never "push through".
+6. **Numbers:** 24 hour clock (`10:30`), pace as minutes and seconds per km (`5:40 per km`), race times as `3:59:00` or `3 h 59 min`, distances with a decimal point (`21.1 km`).
+7. **Time:** never a date, except race day. Write "N weeks to go" or the plan month ("in March").
+8. **Health:** pain, illness or dizziness means rest and see a doctor or physio. Never "push through".
 
-## A lesson
+## The sections
 
-The coach run writes lessons. The list of lessons is `site/data/syllabus.json`. Each lesson has an id `lesson-NN`, a module, a title, a "learn" line, a task id, a due week and a status.
+The page has 8 fixed sections, in this order. Each one sits between `<!-- section: id -->` and `<!-- /section: id -->` in `site/index.html`. Never rename, remove or reorder them.
 
-A ready lesson is an `<article>` in the `guide` section, after the comment `<!-- lessons: ... -->`, in syllabus order. Then set its status to `"live"`. `make check` fails if the two do not match.
+| # | Id | Title on the page | Filled by | Data |
+|---|---|---|---|---|
+| 1 | `top` | Today | `sections/top.js` | `race.json`, `plan.json`, `syllabus.json` |
+| 2 | `whats-new` | What's new | `sections/whats-new.js` | `changelog.json` |
+| 3 | `race` | The race | `sections/race.js` | `race.json` |
+| 4 | `plan` | The plan | `sections/plan.js` | `plan.json` |
+| 5 | `analysis` | My data | Data run: charts in `sections/analysis.js`, findings in HTML | `training.json` |
+| 6 | `guide` | Lessons | `sections/guide.js` and one article per ready lesson | `syllabus.json` |
+| 7 | `race-week` | Race week | Coach run, with lessons 40 and 42 | `plan.json` |
+| 8 | `sources` | About this site | HTML only | |
 
-A lesson has these parts, in this order:
+A section script is named after its section id, and `site/assets/js/main.js` loads it. A new data file is added to the `DATA` list in `main.js`.
 
-1. **Eyebrow:** "Lesson N · module title".
+## The syllabus
+
+`site/data/syllabus.json` lists every lesson: id, module, kind, title, a "learn" line, the week it is due (`due_weeks_to_go`) and its status (`planned` or `live`). The coach run takes planned lessons as its tasks.
+
+`make check` keeps these rules:
+
+- **Two lessons each week**, from the first lesson to race week.
+- **Three kinds, mixed.** Never three of the same kind in a row. Each kind has at least a quarter of the lessons.
+- Lessons stay in module order, and the due week never goes up.
+- A lesson is `live` exactly when `index.html` has its article.
+
+The coach may improve a planned lesson: its title, learn line, kind, module or week, to fit the runner and the data. Keep the rules above. A live lesson keeps its id and place forever.
+
+Fit the lesson to the plan month: no lesson on hard runs before February, no race pace work in January.
+
+### The three kinds
+
+| Kind | What it is | It feels like |
+|---|---|---|
+| Science | How the body works. One idea, explained with a number, a study or a drawing. Nerdy is welcome, but explain every word | "Oh, so that is why!" |
+| Mindset | How the head helps you train, keep going and race. One tool to try: a phrase, a picture, a routine. Based on research where it can be | "I can use that on Sunday." |
+| Practice | What to do: pacing, strength, food, kit, race skills. Clear steps with numbers from the plan | "Now I know what to do." |
+
+## The lesson template
+
+Every lesson uses this template, whatever its kind. `make check` fails if a live lesson leaves out a part or changes the order.
+
+1. **Eyebrow:** `Lesson N · Kind`. The page adds the reading time.
 2. **Title:** the same as in `syllabus.json`.
 3. **In short:** the main idea in one or two sentences.
-4. **Why it matters**, for this runner and this race.
-5. **How to do it:** clear steps, numbers from the plan, a drawing or a calculator if it helps.
-6. **Try this week:** 2 to 4 tick boxes.
-7. **Sources:** one line with links.
+4. **How it works:** the explanation. A drawing, a chart or a calculator if it helps.
+5. **Did you know?** One fun, true fact, with its source in the sources line.
+6. **What it means for you:** this runner, this plan month, and their own data if there is some.
+7. **Try this week:** 1 to 3 small things to do. Plain list, no tick boxes.
+8. **Sources:** one line with https links.
+9. **Back link** to all lessons.
 
-Read in 5 minutes or less: about 300 to 600 words.
+How each kind fills the same parts:
+
+| Part | Science | Mindset | Practice |
+|---|---|---|---|
+| How it works | What happens in the body, with a number | Why the tool works | The steps, with numbers from the plan |
+| Did you know? | A nerdy fact | A fact from research or from great runners | A tip that good runners use |
+| What it means for you | This runner, now | This runner, now | This runner, now |
+| Try this week | Notice something on a run | Try the tool once | Do the steps once |
+
+Length: 250 to 900 words, so 2 to 5 minutes to read. `make check` counts.
 
 ```html
 <article id="lesson-01" class="lesson" aria-labelledby="lesson-01-title">
-  <p class="eyebrow">Lesson 1 · Start well</p>
-  <h3 id="lesson-01-title">Easy and hard running</h3>
+  <p class="eyebrow">Lesson 1 · Practice</p>
+  <h3 id="lesson-01-title">Start again, gently</h3>
   <p class="in-short"><strong>In short:</strong> The main idea in one or two sentences.</p>
-  <h4>Why it matters</h4>
+  <h4>How it works</h4>
+  <p>... <dfn>Easy pace</dfn> is a pace where you can still talk in full sentences.</p>
+  <aside class="did-you-know">
+    <h4>Did you know?</h4>
+    <p>One fun, true fact.</p>
+  </aside>
+  <h4>What it means for you</h4>
   <p>...</p>
-  <h4>How to do it</h4>
-  <p><dfn>Easy pace</dfn> is a pace where you can still talk in full sentences.</p>
   <div class="try">
     <h4>Try this week</h4>
-    <ul class="ticks" data-ticks="lesson-01">
-      <li><label class="tick"><input type="checkbox" data-id="talk-test"><span class="tick-text"><strong>Do the talk test</strong><span>On your easy run, say a full sentence out loud.</span></span></label></li>
+    <ul class="plain-list">
+      <li>...</li>
     </ul>
   </div>
   <p class="lesson-sources">Sources: <a href="https://example.org/">Name of the source</a>.</p>
+  <p class="lesson-back"><a href="#guide">Back to all lessons</a></p>
 </article>
 ```
 
-- The tick boxes save themselves: `wireTicks()` in `lib/ticks.js` reads `data-ticks` (where to save) and `data-id` (which box). Never change a `data-id` once it is live, or the runner loses the tick.
-- A calculator or a drawing: put its code in `sections/guide.js` and give its box an id like `lesson-03-calc`. Check its sums with a script.
-- When a lesson is live, add a line to `changelog.json` and tick its task in `docs/BACKLOG.md`.
+- Put the article in the `guide` section, after the comment `<!-- lessons: ... -->`, in syllabus order.
+- A calculator or a drawing: put its code in `sections/guide.js`, give its box an id like `lesson-16-calc`, and check its sums with a script. Form fields use the design tokens and are at least 16 px, so an iPhone does not zoom in.
+- When a lesson is live: set its status to `"live"`, add a line to `changelog.json`, and add its sources to `docs/SOURCES.md`.
 
-## A finding from the data
+## The runner's data: charts and findings
 
-The data run writes findings. Each finding answers three questions: what does the data show, what does it mean, what to do next.
+The `analysis` section ("My data") shows the runner's own training, cleanly. Until the first export, it shows the empty box.
 
-Findings go in the `analysis` section, newest first, in place of the empty box. Ids are `finding-NN`, counting up, and never change.
+### The numbers
+
+A script in `scripts/analysis/` builds `site/data/training.json` from `personal/activities.csv`. It holds **weekly totals only**. Each week is named by its weeks to go. Never single runs, dates, times of day or places. `make check` allows only these fields:
+
+```json
+{
+  "updated_weeks_to_go": 21,
+  "weeks": [
+    { "weeks_to_go": 22, "runs": 3, "km": 21.5, "time_s": 8400, "long_run_km": 8.0, "easy_pace": "6:25", "avg_hr_easy": 142, "gym": 1 }
+  ]
+}
+```
+
+List the weeks oldest first. Leave a field out when it is not known. A week with no runs has `"runs": 0`.
+
+### The charts
+
+Drawn by `sections/analysis.js`, in this order. Each follows the chart rules in `docs/DESIGN_SYSTEM.md`.
+
+1. **Four tiles** (the `stats` part): runs so far, km so far, longest run, and weeks with 3 runs.
+2. **Distance per week:** bars, the week you are in is the accent colour.
+3. **Longest run per week:** bars, with the plan's long run for that month as a dashed line. This shows if the long run is on track.
+4. **Easy pace per week:** a line. Say on the chart that lower means faster.
+5. **Heart rate on easy runs:** a line, only if the data has it. A lower heart rate at the same pace means you are getting fitter.
+
+Under each chart, the same numbers as a table inside `<details>` with the summary "Show the numbers". Draw nothing for a week with no data, and say so in the table.
+
+### A finding
+
+A finding is a short story the data tells. Each one answers three questions: what does the data show, what does it mean, what to do next. Findings go under the charts, newest first. Ids are `finding-NN`, counting up, and never change.
 
 ```html
 <article id="finding-01" class="finding" aria-labelledby="finding-01-title">
-  <p class="eyebrow">Finding 1 · December</p>
+  <p class="eyebrow">Finding 1 · January</p>
   <h3 id="finding-01-title">Your long run grew to 12 km</h3>
   <p class="in-short"><strong>In short:</strong> What the data shows, in one sentence.</p>
-  <figure class="chart-figure">
-    <figcaption class="chart-title">Distance per week, in km</figcaption>
-    <div class="chart" id="finding-01-chart"></div>
-  </figure>
   <h4>What it means</h4>
   <p>...</p>
   <h4>What to do next</h4>
@@ -109,25 +185,12 @@ Findings go in the `analysis` section, newest first, in place of the empty box. 
 </article>
 ```
 
-The numbers come from `site/data/training.json`, which a script in `scripts/analysis/` builds from `personal/activities.csv`. It holds **weekly totals only**, each week named by its weeks to go. Never single runs, dates, times of day or places.
-
-```json
-{
-  "updated_weeks_to_go": 21,
-  "weeks": [
-    { "weeks_to_go": 22, "runs": 3, "km": 27.5, "long_run_km": 12.0, "easy_pace": "6:25", "gym": 1 }
-  ]
-}
-```
-
-Charts follow `docs/DESIGN_SYSTEM.md`: drawn by `sections/analysis.js` at their real width, with the same numbers also written as text.
-
 ## What's new
 
-Add one line at the end of `site/data/changelog.json` for each change the runner should notice: a new lesson, a new finding, a changed fact. Not for code work.
+Add one line at the end of `site/data/changelog.json` for each change the runner should notice: a new lesson, a new chart or finding, a changed fact or plan. Not for code work.
 
 ```json
-{ "n": 2, "weeks_to_go": 21, "title": "Lesson 1 is ready: easy and hard running", "link": "#lesson-01" }
+{ "n": 3, "weeks_to_go": 21, "title": "Lesson 1 is ready: start again, gently", "link": "#lesson-01" }
 ```
 
 `n` counts up by one. `link` points to an id on the page.

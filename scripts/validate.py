@@ -75,7 +75,7 @@ def all_files() -> list[Path]:
 
 
 def text_files() -> list[Path]:
-    names = {"Makefile", ".gitignore", ".editorconfig"}
+    names = {"Makefile", ".gitignore", ".editorconfig", "pre-push"}
     return [
         p
         for p in all_files()
@@ -123,6 +123,8 @@ REQUIRED = [
     "scripts/status.py",
     "scripts/next.py",
     "scripts/push.py",
+    "scripts/start.py",
+    ".githooks/pre-push",
     ".github/workflows/deploy.yml",
 ]
 TOP_LEVEL = {
@@ -134,6 +136,7 @@ TOP_LEVEL = {
     ".gitignore",
     ".editorconfig",
     ".github",
+    ".githooks",
     "docs",
     "prompts",
     "scripts",
@@ -400,9 +403,10 @@ def check_css() -> None:
             else:
                 fail(f"style.css: token --{fg} or --{bg} is missing")
     allowed = {v for pair in tokens.values() for v in pair}
-    for colour in re.findall(r"#[0-9A-Fa-f]{6}\b", (SITE / "favicon.svg").read_text(encoding="utf-8")):
-        if colour.upper() not in allowed:
-            fail(f"favicon.svg: colour {colour} is not a design token")
+    for name in ("favicon.svg", "index.html"):
+        for colour in re.findall(r"#[0-9A-Fa-f]{6}\b", (SITE / name).read_text(encoding="utf-8")):
+            if colour.upper() not in allowed:
+                fail(f"{name}: colour {colour} is not a design token")
 
 
 # 4. JavaScript --------------------------------------------------------------------------------
@@ -523,27 +527,9 @@ def check_data() -> None:
             fail(f"plan.json: {m['month']} needs a phase and a goal")
 
     syllabus = read_json(DATA / "syllabus.json")
-    modules = {m["id"] for m in syllabus["modules"]}
-    tasks = {t.id for t in parse_backlog()[0]}
-    last_due = None
-    for n, lesson in enumerate(syllabus["lessons"], start=1):
-        lid = lesson["id"]
-        if lid != f"lesson-{n:02d}":
-            fail(f"syllabus.json: lesson {n} must have id lesson-{n:02d}, found {lid}")
-        if lesson["module"] not in modules:
-            fail(f"syllabus.json: {lid} has an unknown module")
-        if lesson["status"] not in ("planned", "live"):
-            fail(f"syllabus.json: {lid} status must be planned or live")
-        if lesson["task"] not in tasks:
-            fail(f"syllabus.json: {lid} points to task {lesson['task']}, which is not in the backlog")
-        if last_due is not None and lesson["due_weeks_to_go"] > last_due:
-            fail(f"syllabus.json: {lid} is due earlier than the lesson before it")
-        last_due = lesson["due_weeks_to_go"]
-        if (lesson["status"] == "live") != (lid in parser.articles):
-            fail(f'syllabus.json: {lid} must be live if and only if index.html has <article id="{lid}">')
-    for article in (a for a in parser.articles if a.startswith("lesson-")):
-        if article not in {lesson["id"] for lesson in syllabus["lessons"]}:
-            fail(f'index.html: <article id="{article}"> is not in syllabus.json')
+    check_syllabus(syllabus, parser)
+    check_lessons(syllabus)
+    check_training()
 
     changelog = read_json(DATA / "changelog.json")
     for n, entry in enumerate(changelog, start=1):
@@ -554,6 +540,137 @@ def check_data() -> None:
         link = entry.get("link", "")
         if not link.startswith("#") or link[1:] not in ids | {lesson["id"] for lesson in syllabus["lessons"]}:
             fail(f"changelog.json: entry {n} link {link} must point to an id on the page")
+
+
+KINDS = {"science", "mindset", "practice"}
+LESSONS_PER_WEEK = 2
+
+
+def check_syllabus(syllabus: dict, parser: PageParser) -> None:
+    """The list of lessons: two a week, the three kinds mixed, in order."""
+    kinds = {k["id"] for k in syllabus["kinds"]}
+    if kinds != KINDS:
+        fail(f"syllabus.json: the kinds must be exactly {sorted(KINDS)}")
+    module_ids = [m["id"] for m in syllabus["modules"]]
+    lessons = syllabus["lessons"]
+    last_due, last_module = None, 0
+    for n, lesson in enumerate(lessons, start=1):
+        lid = lesson.get("id")
+        if lid != f"lesson-{n:02d}":
+            fail(f"syllabus.json: lesson {n} must have id lesson-{n:02d}, found {lid}")
+        for key in ("module", "kind", "title", "learn", "due_weeks_to_go", "status"):
+            if lesson.get(key) in (None, ""):
+                fail(f"syllabus.json: {lid} needs '{key}'")
+        if lesson.get("module") not in module_ids:
+            fail(f"syllabus.json: {lid} has an unknown module")
+        elif module_ids.index(lesson["module"]) < last_module:
+            fail(f"syllabus.json: {lid} is in an earlier module than the lesson before it")
+        else:
+            last_module = module_ids.index(lesson["module"])
+        if lesson.get("kind") not in kinds:
+            fail(f"syllabus.json: {lid} kind must be one of {sorted(kinds)}")
+        if lesson.get("status") not in ("planned", "live"):
+            fail(f"syllabus.json: {lid} status must be planned or live")
+        due = lesson.get("due_weeks_to_go")
+        if not isinstance(due, int) or due < 0:
+            fail(f"syllabus.json: {lid} due_weeks_to_go must be a whole number, 0 or more")
+            continue
+        if last_due is not None and due > last_due:
+            fail(f"syllabus.json: {lid} is due earlier than the lesson before it")
+        last_due = due
+        if (lesson.get("status") == "live") != (lid in parser.articles):
+            fail(f'syllabus.json: {lid} must be live if and only if index.html has <article id="{lid}">')
+    for article in (a for a in parser.articles if a.startswith("lesson-")):
+        if article not in {lesson.get("id") for lesson in lessons}:
+            fail(f'index.html: <article id="{article}"> is not in syllabus.json')
+    dues = [lesson["due_weeks_to_go"] for lesson in lessons if isinstance(lesson.get("due_weeks_to_go"), int)]
+    if dues:
+        for week in range(min(dues), max(dues) + 1):
+            if dues.count(week) != LESSONS_PER_WEEK:
+                fail(
+                    f"syllabus.json: {dues.count(week)} lesson(s) at {week} weeks to go. "
+                    f"Plan exactly {LESSONS_PER_WEEK} lessons each week"
+                )
+    order = [lesson.get("kind") for lesson in lessons]
+    for i in range(2, len(order)):
+        if order[i] == order[i - 1] == order[i - 2]:
+            fail(f"syllabus.json: lessons {i - 1} to {i + 1} are all '{order[i]}'. Mix the kinds")
+    for kind in kinds:
+        if order.count(kind) < len(order) // 4:
+            fail(f"syllabus.json: too few '{kind}' lessons. Each kind needs at least a quarter")
+
+
+LESSON_PARTS = ["How it works", "Did you know?", "What it means for you", "Try this week"]
+LESSON_WORDS = (250, 900)
+
+
+def check_lessons(syllabus: dict) -> None:
+    """Every ready lesson follows the one lesson template in docs/CONTENT_GUIDE.md."""
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    kinds = {k["id"]: k["title"] for k in syllabus["kinds"]}
+    for n, lesson in enumerate(syllabus["lessons"], start=1):
+        if lesson.get("status") != "live":
+            continue
+        lid = lesson["id"]
+        where = f"index.html: {lid}"
+        found = re.search(rf'<article id="{lid}" class="lesson"[^>]*>(.*?)</article>', html, re.S)
+        if not found:
+            fail(f'{where}: write it as <article id="{lid}" class="lesson" ...> (docs/CONTENT_GUIDE.md)')
+            continue
+        body = found.group(1)
+        eyebrow = f'<p class="eyebrow">Lesson {n} · {kinds.get(lesson["kind"], "?")}</p>'
+        if eyebrow not in body:
+            fail(f"{where}: the first line must be {eyebrow}")
+        if f'<h3 id="{lid}-title">{lesson["title"]}</h3>' not in body:
+            fail(f'{where}: the title must be <h3 id="{lid}-title"> with the title from syllabus.json')
+        if 'class="in-short"' not in body:
+            fail(f'{where}: the "In short" box is missing')
+        parts = [re.sub(r"<[^>]+>", "", p).strip() for p in re.findall(r"<h4[^>]*>(.*?)</h4>", body, re.S)]
+        if parts != LESSON_PARTS:
+            fail(f"{where}: the parts must be {LESSON_PARTS}, in this order. Found {parts}")
+        if '<aside class="did-you-know"' not in body:
+            fail(f'{where}: "Did you know?" goes in <aside class="did-you-know">')
+        sources = re.search(r'<p class="lesson-sources">(.*?)</p>', body, re.S)
+        if not sources or 'href="https://' not in sources.group(1):
+            fail(f'{where}: needs <p class="lesson-sources"> with at least one https link')
+        if 'href="#guide"' not in body:
+            fail(f"{where}: needs the link back to all lessons (#guide)")
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        if not LESSON_WORDS[0] <= words <= LESSON_WORDS[1]:
+            fail(f"{where}: has {words} words. Keep a lesson between {LESSON_WORDS[0]} and {LESSON_WORDS[1]}")
+
+
+TRAINING_WEEK_KEYS = {"weeks_to_go", "runs", "km", "time_s", "long_run_km", "easy_pace", "avg_hr_easy", "gym"}
+
+
+def check_training() -> None:
+    """site/data/training.json, once a data run makes it: weekly totals only, nothing personal."""
+    path = DATA / "training.json"
+    if not path.exists():
+        return
+    training = read_json(path)
+    if not isinstance(training, dict) or set(training) - {"updated_weeks_to_go", "weeks"}:
+        fail("training.json: only 'updated_weeks_to_go' and 'weeks' are allowed at the top")
+        return
+    seen = []
+    for week in training.get("weeks", []):
+        extra = set(week) - TRAINING_WEEK_KEYS
+        if extra:
+            fail(f"training.json: field(s) {sorted(extra)} are not allowed. Weekly totals only")
+        w = week.get("weeks_to_go")
+        if not isinstance(w, int):
+            fail("training.json: every week needs weeks_to_go as a whole number")
+            continue
+        seen.append(w)
+        pace_text = week.get("easy_pace")
+        if pace_text is not None and not re.fullmatch(r"\d{1,2}:\d\d", str(pace_text)):
+            fail(f"training.json: easy_pace at {w} weeks to go must look like 6:15")
+        for key in ("runs", "km", "time_s", "long_run_km", "avg_hr_easy", "gym"):
+            value = week.get(key)
+            if value is not None and (not isinstance(value, (int, float)) or value < 0):
+                fail(f"training.json: {key} at {w} weeks to go must be a number, 0 or more")
+    if seen != sorted(seen, reverse=True) or len(seen) != len(set(seen)):
+        fail("training.json: list each week once, oldest first (weeks_to_go counts down)")
 
 
 # 6. Backlog and session log ----------------------------------------------------------------
@@ -746,6 +863,28 @@ def check_privacy() -> None:
             fail(f"personal/activities.csv: columns must be exactly {','.join(ACTIVITY_COLUMNS)}")
 
 
+# 10. Rules and prompts ----------------------------------------------------------------------
+
+HARD_RULES = 13  # AGENTS.md has at least this many hard rules. Add rules, never remove them.
+PROMPT_MUSTS = ["AGENTS.md", "make start", "make push", "docs/CONTENT_GUIDE.md"]
+
+
+def check_rules() -> None:
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    block = re.search(r"^## 3\. Hard rules$(.*?)^## ", agents, re.S | re.M)
+    rules = re.findall(r"^\d+\. \*\*", block.group(1), re.M) if block else []
+    if len(rules) < HARD_RULES:
+        fail(f"AGENTS.md: section 3 must keep at least {HARD_RULES} hard rules, found {len(rules)}")
+    for prompt in sorted((ROOT / "prompts").glob("*.md")):
+        text = prompt.read_text(encoding="utf-8")
+        for must in PROMPT_MUSTS:
+            if must not in text:
+                fail(f"{rel(prompt)}: must mention {must}")
+    hook = ROOT / ".githooks" / "pre-push"
+    if hook.exists() and "make" not in hook.read_text(encoding="utf-8"):
+        fail(".githooks/pre-push must run make check")
+
+
 CHECKS = [
     ("structure", check_structure),
     ("html and links", check_html),
@@ -757,6 +896,7 @@ CHECKS = [
     ("writing rules", check_wording),
     ("no planned dates", check_dates),
     ("privacy", check_privacy),
+    ("rules and prompts", check_rules),
 ]
 
 

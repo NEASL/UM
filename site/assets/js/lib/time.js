@@ -1,6 +1,6 @@
 // All time logic for the page lives here.
-// Rule: compare moments in UTC, never in local clock time. Summer time starts
-// between now and race day, so local clock maths would be one hour off.
+// Rule: count days between dates in UTC, never in local clock time. Summer time starts
+// between now and race day, so local clock maths can be one hour off.
 
 export const TIME_ZONE = "Europe/Amsterdam";
 const DAY = 86400000;
@@ -23,24 +23,6 @@ export function daysToRace(raceDate, now = new Date()) {
 // Full weeks to go. The race is on a Sunday, so each "week to go" runs Monday to Sunday.
 export function weeksToGo(days) {
   return Math.floor(days / 7);
-}
-
-// How far Amsterdam clock time is ahead of UTC at a given moment, in ms.
-function offsetAt(utcMs) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
-    timeZone: TIME_ZONE, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
-  }).formatToParts(new Date(utcMs)).map((p) => [p.type, p.value]));
-  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
-  return asUtc - utcMs;
-}
-
-// The UTC moment of an Amsterdam clock time, for example ("2027-05-23", "10:30").
-export function amsterdamToUtc(date, time) {
-  const [y, m, d] = date.split("-").map(Number);
-  const [hh, mm] = time.split(":").map(Number);
-  const guess = Date.UTC(y, m - 1, d, hh, mm);
-  return guess - offsetAt(guess - offsetAt(guess));
 }
 
 // The plan month that matches today. Before the plan: the first month. After: the last.

@@ -10,11 +10,13 @@ from common import (
     DOCS,
     LANES,
     RUNS,
+    all_tasks,
     days_to_race,
     due_text,
     log_entries,
     logged_files,
     next_tasks,
+    owner_requests,
     parse_backlog,
     plan_month,
     race_fact,
@@ -38,11 +40,13 @@ def build() -> str:
     days, weeks, month = days_to_race(), weeks_to_go(), plan_month()
     tasks, _ = parse_backlog()
     lessons = read_json(DATA / "syllabus.json")["lessons"]
+    late_or_urgent = [
+        t for t in all_tasks() if not t.done and (t.urgent or (t.due is not None and t.due > weeks))
+    ]
     live = sum(1 for lesson in lessons if lesson["status"] == "live")
     logged = logged_files()
     newest = max((name.split("/")[0] for name in logged), default="none yet")
     entries = log_entries()
-    urgent = [t for t in tasks if not t.done and (t.urgent or (t.due is not None and t.due > weeks))]
 
     out = [
         "# Status",
@@ -58,17 +62,19 @@ def build() -> str:
         f"| Lessons ready | {live} of {len(lessons)} |",
         f"| Newest data export | {newest} |",
         f"| Data waiting for a data run | {len(waiting_files())} file(s) |",
+        f"| New requests from the owner | {len(owner_requests())} |",
         f"| Last run | {entries[-1][0] if entries else 'none yet'} |",
         "",
         "## Urgent or late",
         "",
     ]
-    out += [f"- {t.id} · {t.title} · {due_text(t, weeks)}" for t in urgent] or ["None."]
+    out += [f"- {t.id} · {t.title} · {due_text(t, weeks)}" for t in late_or_urgent] or ["None."]
     out += ["", "## Open tasks", "", "| Lane | Open | Done |", "|---|---|---|"]
     for lane, name in LANES.items():
         open_count = sum(1 for t in tasks if t.lane == lane and not t.done)
         done_count = sum(1 for t in tasks if t.lane == lane and t.done)
         out.append(f"| {lane} · {name} | {open_count} | {done_count} |")
+    out.append(f"| Lessons (site/data/syllabus.json) | {len(lessons) - live} | {live} |")
     out += ["", "## Next 5 tasks for each run", ""]
     for run in RUNS:
         out.append(f"**{run}** (`make next RUN={run}`)")
