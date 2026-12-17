@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F7F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101315" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="A marathon guide for the Utrecht Marathon on Sun 23 May 2027.">
 <title>Road to Utrecht · Marathon guide</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-opsz-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/theme.js"></script>
 <script type="module" src="assets/js/main.js"></script>
@@ -21,88 +21,78 @@
 
 <header class="site-head">
   <a class="brand" href="#top">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M6.5 20.5c5-7.5 10.5 3.5 19-9"/></svg>
-    <span class="brand-text"><span class="brand-name">Road to Utrecht</span><span class="brand-sub">Marathon guide · Sun 23 May 2027</span></span>
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M6 14.5c3.2-4.6 6.4 2.2 12-5.5"/></svg>
+    <span class="brand-name">Road to Utrecht</span>
   </a>
+  <nav class="tabs" aria-label="Pages">
+    <ul>
+      <li><a href="#top"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span>Today</span></a></li>
+      <li><a href="#plan"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg></span><span>Plan</span></a></li>
+      <li><a href="#guide"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-1.8-1.4-4.4-2-8-2v13c3.6 0 6.2.6 8 2 1.8-1.4 4.4-2 8-2V5c-3.6 0-6.2.6-8 2zM12 7v13"/></svg></span><span>Lessons</span></a></li>
+      <li><a href="#analysis"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-3M12 16V8M17 16v-6"/></svg></span><span>My data</span></a></li>
+      <li><a href="#race"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5M6 5h12l-2.5 4 2.5 4H6"/></svg></span><span>Race</span></a></li>
+    </ul>
+  </nav>
   <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.6A7 7 0 1 1 7.4 3.8a5.6 5.6 0 0 0 8.8 8.8z"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5V5M12 19v1.5M3.5 12H5M19 12h1.5M6 6l1 1M17 17l1 1M6 18l1-1M17 7l1-1"/></svg>
   </button>
 </header>
-
-<div class="layout">
-<nav class="toc" aria-label="Sections">
-  <ol>
-    <li><a href="#top">Today</a></li>
-    <li><a href="#whats-new">What's new</a></li>
-    <li><a href="#race">The race</a></li>
-    <li><a href="#plan">The plan</a></li>
-    <li><a href="#analysis">My data</a></li>
-    <li><a href="#guide">Lessons</a></li>
-    <li><a href="#race-week">Race week</a></li>
-    <li><a href="#sources">About</a></li>
-  </ol>
-</nav>
 
 <main id="main">
 
 <!-- section: top -->
-<section id="top" class="section" aria-labelledby="top-title">
-  <p class="eyebrow" id="top-phase">Today</p>
+<section id="top" class="section" data-view="top" aria-labelledby="top-title">
   <h1 id="top-title" class="visually-hidden">Countdown to the Utrecht Marathon</h1>
-  <div class="hero">
-    <div class="hero-count">
-      <span class="hero-number num" id="top-days">…</span>
-      <span class="hero-unit">days to go</span>
-    </div>
-    <dl class="stats">
-      <div class="stat"><dt>Weeks to go</dt><dd class="num" id="top-weeks">Loading</dd></div>
-      <div class="stat"><dt>Longest run this month</dt><dd class="num" id="top-long">Loading</dd></div>
-      <div class="stat"><dt>Race day</dt><dd>Sun 23 May 2027</dd></div>
-    </dl>
-    <p class="hero-note" id="top-start-note"></p>
-  </div>
-  <div class="card week-card">
-    <div class="card-head">
-      <h2 class="card-title">This week</h2>
-      <span class="badge" id="top-week-badge"></span>
-    </div>
+  <p class="eyebrow" id="top-phase">Today</p>
+  <p class="count"><span class="count-number num" id="top-days">…</span> <span class="count-unit" id="top-unit">days to go</span></p>
+  <dl class="stats">
+    <div class="stat"><dt>Weeks to go</dt><dd class="num" id="top-weeks">Loading</dd></div>
+    <div class="stat"><dt>Longest run this month</dt><dd class="num" id="top-long">Loading</dd></div>
+    <div class="stat"><dt>Race day</dt><dd>Sun 23 May 2027</dd></div>
+  </dl>
+  <p class="note" id="top-start-note"></p>
+  <div class="week">
+    <h2>This week</h2>
     <p class="week-goal" id="top-goal"></p>
     <ul class="rows" id="top-week"></ul>
-    <h3 class="card-sub">Lessons this week</h3>
+    <h3>Lessons this week</h3>
     <ul class="rows" id="top-lessons"></ul>
   </div>
-  <noscript><p class="card">Turn on JavaScript to see the countdown and this week's plan.</p></noscript>
+  <noscript><p class="note">Turn on JavaScript to see the countdown and this week's plan.</p></noscript>
 </section>
 <!-- /section: top -->
 
 <!-- section: whats-new -->
-<section id="whats-new" class="section" aria-labelledby="whats-new-title">
+<section id="whats-new" class="section" data-view="top" aria-labelledby="whats-new-title">
   <h2 id="whats-new-title">What's new</h2>
-  <ol class="news" id="whats-new-list"></ol>
+  <ol class="rows" id="whats-new-list"></ol>
 </section>
 <!-- /section: whats-new -->
 
 <!-- section: race -->
-<section id="race" class="section" aria-labelledby="race-title">
+<section id="race" class="section" data-view="race" aria-labelledby="race-title">
   <h2 id="race-title">The race</h2>
   <p class="lead">The facts we know today, each one checked on the official race website.</p>
   <dl class="facts" id="race-facts"></dl>
-  <p class="small muted">Source: <a href="https://utrechtmarathon.com/en/">the official Utrecht Marathon website</a>.</p>
+  <p class="note">Source: <a href="https://utrechtmarathon.com/en/">the official Utrecht Marathon website</a>.</p>
 </section>
 <!-- /section: race -->
 
 <!-- section: plan -->
-<section id="plan" class="section" aria-labelledby="plan-title">
+<section id="plan" class="section" data-view="plan" aria-labelledby="plan-title">
   <h2 id="plan-title">The plan</h2>
   <p class="lead">December is for learning and getting ready. Running starts in January, gently, with no hard runs. Then the long run grows a little each month and peaks in April. In May you rest, so you start the race fresh.</p>
+  <h3>Goals</h3>
   <div class="goals" id="plan-goals"></div>
+  <h3>Month by month</h3>
   <figure class="chart-figure">
     <figcaption class="chart-title">Longest run per month, in km</figcaption>
     <div class="chart" id="plan-chart"></div>
   </figure>
   <ol class="months" id="plan-months"></ol>
   <h3>A normal week</h3>
-  <ul class="plain-list" id="plan-week"></ul>
+  <ul class="rows" id="plan-week"></ul>
   <aside class="callout" aria-label="Health">
     <p><strong>Listen to your body.</strong> This plan follows common rules of thumb. If your knee hurts on two runs in a row, see a physio before you run longer.</p>
   </aside>
@@ -110,10 +100,10 @@
 <!-- /section: plan -->
 
 <!-- section: analysis -->
-<section id="analysis" class="section" aria-labelledby="analysis-title">
+<section id="analysis" class="section" data-view="analysis" aria-labelledby="analysis-title">
   <h2 id="analysis-title">My data</h2>
   <div class="empty">
-    <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 34V24M20 34V16M28 34V20M36 34V10"/></svg>
+    <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-3M12 16V8M17 16v-6"/></svg></span>
     <h3>No data yet</h3>
     <p>Upload your first Fitbit export. A data run then checks it and shows what it means for your training here.</p>
   </div>
@@ -121,7 +111,7 @@
 <!-- /section: analysis -->
 
 <!-- section: guide -->
-<section id="guide" class="section" aria-labelledby="guide-title">
+<section id="guide" class="section" data-view="guide" aria-labelledby="guide-title">
   <h2 id="guide-title">Lessons</h2>
   <p class="lead">Four short lessons a week, in the order you need them. Some are about science, some about mindset, some about practice. Many are just to read and enjoy.</p>
   <div class="progress" id="guide-progress"></div>
@@ -131,10 +121,10 @@
 <!-- /section: guide -->
 
 <!-- section: race-week -->
-<section id="race-week" class="section" aria-labelledby="race-week-title">
+<section id="race-week" class="section" data-view="race" aria-labelledby="race-week-title">
   <h2 id="race-week-title">Race week</h2>
   <div class="empty">
-    <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="8" width="26" height="34" rx="5"/><path d="M18 20h12M18 27h12M18 34h7"/></svg>
+    <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
     <h3>Coming with lessons 79 and 82</h3>
     <p>Your pace for each part of the race, a list for the last seven days and a plan for race morning.</p>
   </div>
@@ -142,7 +132,7 @@
 <!-- /section: race-week -->
 
 <!-- section: sources -->
-<section id="sources" class="section" aria-labelledby="sources-title">
+<section id="sources" class="section" data-view="race" aria-labelledby="sources-title">
   <h2 id="sources-title">About this site</h2>
   <div class="about">
     <div>
@@ -166,10 +156,9 @@
 <!-- /section: sources -->
 
 </main>
-</div>
 
 <footer class="site-foot">
-  <p>Road to Utrecht · Plain HTML, CSS and JavaScript · <a href="#top">Back to the top</a></p>
+  <p>Road to Utrecht · Marathon guide for Sun 23 May 2027 · <a href="#sources">About this site</a></p>
 </footer>
 </body>
 </html>

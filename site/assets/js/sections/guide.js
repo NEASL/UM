@@ -1,16 +1,28 @@
 // Section #guide: the list of lessons (the syllabus) from data/syllabus.json.
-// A ready lesson is an <article class="lesson" id="lesson-NN"> in index.html. The list links to it.
-import { h } from "../lib/dom.js";
+// A ready lesson is an <article class="lesson" id="lesson-NN"> in index.html. The list links to it,
+// and lib/views.js opens it as a reading page.
+import { chevron, h } from "../lib/dom.js";
 import { daysToRace, plural, weeksToGo } from "../lib/time.js";
 
 const WORDS_PER_MINUTE = 200;
 
-// Add "N min read" to the eyebrow of each ready lesson.
-function addReadingTime() {
+function minutes(article) {
+  const words = article.textContent.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+// Each ready lesson gets its reading time, a link up to all lessons, and a link to the next ready one.
+function dressLessons(lessons) {
   for (const article of document.querySelectorAll("article.lesson")) {
-    const words = article.textContent.trim().split(/\s+/).length;
+    const time = minutes(article);
     const eyebrow = article.querySelector(".eyebrow");
-    if (eyebrow) eyebrow.append(h("span", { class: "read-time", text: ` · ${Math.max(1, Math.round(words / WORDS_PER_MINUTE))} min read` }));
+    if (eyebrow) eyebrow.append(h("span", { class: "read-time", text: ` · ${time} min read` }));
+    article.prepend(h("p", { class: "lesson-up" }, h("a", { href: "#guide", text: "All lessons" })));
+    const i = lessons.findIndex((l) => l.id === article.id);
+    const next = lessons[i + 1];
+    if (next && next.status === "live") {
+      article.append(h("p", { class: "lesson-next" }, "Next: ", h("a", { href: `#${next.id}`, text: next.title })));
+    }
   }
 }
 
@@ -30,19 +42,22 @@ export function renderGuide({ syllabus, race }) {
 
   const row = (lesson) => {
     const ready = lesson.status === "live";
-    let text = `At ${plural(lesson.due_weeks_to_go, "week")} to go`;
-    if (lesson.due_weeks_to_go === nowWeeks) text = "This week";
-    if (lesson.due_weeks_to_go > nowWeeks) text = "Coming soon";
-    const when = ready ? h("span", { class: "badge", text: "Ready" }) : h("span", { class: "badge quiet", text });
-    return h("li", { class: ready ? "lesson-row" : "lesson-row planned" },
+    const thisWeek = lesson.due_weeks_to_go === nowWeeks;
+    let when = `At ${plural(lesson.due_weeks_to_go, "week")} to go`;
+    if (thisWeek) when = "This week";
+    if (lesson.due_weeks_to_go > nowWeeks) when = "Coming soon";
+    const article = ready ? document.getElementById(lesson.id) : null;
+    const meta = [h("span", { text: `${kinds[lesson.kind]} · ${article ? `${minutes(article)} min read` : when}` })];
+    if (ready && thisWeek) meta.push(h("span", { class: "badge", text: "This week" }));
+    return h("li", { class: ready ? "lesson-row ready" : "lesson-row" },
       h("span", { class: "lesson-n", text: String(lesson.n) }),
       h("span", {},
-        h("span", { class: "lesson-kind", text: kinds[lesson.kind] }),
         ready
           ? h("a", { class: "lesson-title", href: `#${lesson.id}`, text: lesson.title })
           : h("span", { class: "lesson-title", text: lesson.title }),
-        h("span", { class: "lesson-learn", text: lesson.learn })),
-      when);
+        h("span", { class: "lesson-learn", text: lesson.learn }),
+        h("span", { class: "lesson-meta" }, ...meta)),
+      ready ? chevron() : null);
   };
 
   document.getElementById("guide-syllabus").replaceChildren(...syllabus.modules.map((module) => {
@@ -55,5 +70,5 @@ export function renderGuide({ syllabus, race }) {
       h("ol", { class: "lessons" }, ...own.map(row)));
   }));
 
-  addReadingTime();
+  dressLessons(lessons);
 }

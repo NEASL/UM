@@ -1,4 +1,4 @@
-// Section #race: race facts from data/race.json, each marked confirmed or not.
+// Section #race: race facts from data/race.json. A fact that is not confirmed says so.
 import { h } from "../lib/dom.js";
 
 export function renderRace({ race }) {
@@ -6,6 +6,6 @@ export function renderRace({ race }) {
     h("div", { class: "fact" },
       h("dt", {},
         h("span", { text: f.label }),
-        h("span", { class: f.status === "confirmed" ? "badge" : "badge warn", text: f.status === "confirmed" ? "Confirmed" : "Not confirmed" })),
+        f.status === "confirmed" ? null : h("span", { class: "badge warn", text: "Not confirmed" })),
       h("dd", {}, f.text, f.note ? h("span", { class: "fact-note", text: f.note }) : null))));
 }
