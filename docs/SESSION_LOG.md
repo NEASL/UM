@@ -31,3 +31,10 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 
 - Coach runs twice a week now and writes one lesson each time, so the runner still gets two lessons a week.
 - Data runs once a week and maintain runs once a week. The coach and data runs stop at once when there is nothing to do.
+
+## Run 005 · maintain · 22 weeks to go
+
+- Four lessons a week now, 88 in all: the coach runs twice a week and writes two each time. Many lessons are just to read and enjoy.
+- The last lesson part is now "Take it with you": homework only in practice lessons. make check tests the new part.
+- The race-week section and task C-002 now point to lessons 79 and 82.
+- The one time Pages setup left the README: the site is live.

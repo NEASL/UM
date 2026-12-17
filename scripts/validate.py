@@ -546,11 +546,11 @@ def check_data() -> None:
 
 
 KINDS = {"science", "mindset", "practice"}
-LESSONS_PER_WEEK = 2
+LESSONS_PER_WEEK = 4
 
 
 def check_syllabus(syllabus: dict, parser: PageParser) -> None:
-    """The list of lessons: two a week, the three kinds mixed, in order."""
+    """The list of lessons: four a week, the three kinds mixed, in order."""
     kinds = {k["id"] for k in syllabus["kinds"]}
     if kinds != KINDS:
         fail(f"syllabus.json: the kinds must be exactly {sorted(KINDS)}")
@@ -603,7 +603,7 @@ def check_syllabus(syllabus: dict, parser: PageParser) -> None:
             fail(f"syllabus.json: too few '{kind}' lessons. Each kind needs at least a quarter")
 
 
-LESSON_PARTS = ["How it works", "Did you know?", "What it means for you", "Try this week"]
+LESSON_PARTS = ["How it works", "Did you know?", "What it means for you", "Take it with you"]
 LESSON_WORDS = (250, 900)
 
 
@@ -633,6 +633,8 @@ def check_lessons(syllabus: dict) -> None:
             fail(f"{where}: the parts must be {LESSON_PARTS}, in this order. Found {parts}")
         if '<aside class="did-you-know"' not in body:
             fail(f'{where}: "Did you know?" goes in <aside class="did-you-know">')
+        if '<div class="take-away">' not in body:
+            fail(f'{where}: "Take it with you" goes in <div class="take-away">')
         sources = re.search(r'<p class="lesson-sources">(.*?)</p>', body, re.S)
         if not sources or 'href="https://' not in sources.group(1):
             fail(f'{where}: needs <p class="lesson-sources"> with at least one https link')

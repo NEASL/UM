@@ -224,7 +224,7 @@ dfn { font-style: normal; font-weight: 700; }
 .did-you-know { background: var(--surface-2); border-radius: var(--radius-s); padding: var(--space-1) var(--space-4) var(--space-3); margin: var(--space-5) 0; }
 .did-you-know h4 { color: var(--accent); }
 .did-you-know p:last-child { margin-bottom: 0; }
-.try { border-top: 1px solid var(--rule); margin-top: var(--space-5); }
+.take-away { border-top: 1px solid var(--rule); margin-top: var(--space-5); }
 .lesson-sources { font-size: 14px; color: var(--muted); margin: var(--space-4) 0 var(--space-2); }
 .lesson-back { font-size: 15px; margin: 0; }
 

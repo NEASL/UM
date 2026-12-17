@@ -68,7 +68,7 @@
       "kind": "mindset",
       "title": "Your why",
       "learn": "Why you are running this marathon, and how a clear reason carries you through cold and busy weeks.",
-      "due_weeks_to_go": 20,
+      "due_weeks_to_go": 21,
       "status": "planned"
     },
     {
@@ -77,16 +77,16 @@
       "kind": "practice",
       "title": "Find your easy pace",
       "learn": "The talk test, and what your heart rate says, so your easy runs are truly easy.",
-      "due_weeks_to_go": 20,
+      "due_weeks_to_go": 21,
       "status": "planned"
     },
     {
       "id": "lesson-05",
       "module": "return",
       "kind": "science",
-      "title": "How training makes you fitter",
-      "learn": "Stress, rest, then a stronger body: the cycle behind every training plan.",
-      "due_weeks_to_go": 19,
+      "title": "The physics of a running step",
+      "learn": "How much force goes through your legs on each step, and why soft, quick steps help.",
+      "due_weeks_to_go": 20,
       "status": "planned"
     },
     {
@@ -95,25 +95,25 @@
       "kind": "mindset",
       "title": "Show up, not show off",
       "learn": "Why many normal weeks beat a few heroic ones, and how to keep going when life gets busy.",
-      "due_weeks_to_go": 19,
+      "due_weeks_to_go": 20,
       "status": "planned"
     },
     {
       "id": "lesson-07",
       "module": "return",
       "kind": "practice",
-      "title": "Strength for runners",
-      "learn": "A short gym routine for your hips, knees, calves and core.",
-      "due_weeks_to_go": 18,
+      "title": "Winter running",
+      "learn": "What to wear in the cold and the dark, so your runs stay easy, warm and safe.",
+      "due_weeks_to_go": 20,
       "status": "planned"
     },
     {
       "id": "lesson-08",
       "module": "return",
       "kind": "science",
-      "title": "Your knees on the run",
-      "learn": "What your knee does on every step, why strong hips help it, and which signs mean you should see a physio.",
-      "due_weeks_to_go": 18,
+      "title": "How training makes you fitter",
+      "learn": "Stress, rest, then a stronger body: the cycle behind every training plan.",
+      "due_weeks_to_go": 20,
       "status": "planned"
     },
     {
@@ -122,25 +122,25 @@
       "kind": "mindset",
       "title": "Small wins",
       "learn": "How to turn a big goal into small steps you can win every week.",
-      "due_weeks_to_go": 17,
+      "due_weeks_to_go": 19,
       "status": "planned"
     },
     {
       "id": "lesson-10",
       "module": "return",
       "kind": "practice",
-      "title": "The long run",
-      "learn": "How your longest run grows safely, and why every third or fourth week is shorter.",
-      "due_weeks_to_go": 17,
+      "title": "Strength for runners",
+      "learn": "A short gym routine for your hips, knees, calves and core.",
+      "due_weeks_to_go": 19,
       "status": "planned"
     },
     {
       "id": "lesson-11",
       "module": "return",
       "kind": "science",
-      "title": "Fuel: how your muscles get energy",
-      "learn": "Fat and sugar as fuel, the sugar store in your muscles, and why it matters in a marathon.",
-      "due_weeks_to_go": 16,
+      "title": "Your knees on the run",
+      "learn": "What your knee does on every step, why strong hips help it, and which signs mean you should see a physio.",
+      "due_weeks_to_go": 19,
       "status": "planned"
     },
     {
@@ -149,11 +149,119 @@
       "kind": "mindset",
       "title": "Getting out the door",
       "learn": "Simple tricks for the cold, dark or lazy days when starting is the hardest part.",
-      "due_weeks_to_go": 16,
+      "due_weeks_to_go": 19,
       "status": "planned"
     },
     {
       "id": "lesson-13",
+      "module": "return",
+      "kind": "practice",
+      "title": "Warm up and cool down",
+      "learn": "A simple start and end for every run, and why they help your body.",
+      "due_weeks_to_go": 18,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-14",
+      "module": "return",
+      "kind": "science",
+      "title": "Your heart, the engine",
+      "learn": "How running makes your heart stronger, and why your resting heart rate drops.",
+      "due_weeks_to_go": 18,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-15",
+      "module": "return",
+      "kind": "mindset",
+      "title": "Make it a habit",
+      "learn": "Cues, routines and small rewards that make running automatic, from research on habits.",
+      "due_weeks_to_go": 18,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-16",
+      "module": "return",
+      "kind": "practice",
+      "title": "The long run",
+      "learn": "How your longest run grows safely, and why every third or fourth week is shorter.",
+      "due_weeks_to_go": 18,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-17",
+      "module": "return",
+      "kind": "science",
+      "title": "Fuel: how your muscles get energy",
+      "learn": "Fat and sugar as fuel, the sugar store in your muscles, and why it matters in a marathon.",
+      "due_weeks_to_go": 17,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-18",
+      "module": "return",
+      "kind": "mindset",
+      "title": "Enjoy the easy runs",
+      "learn": "How to enjoy slow runs: music, new routes, a friend, or just your own thoughts.",
+      "due_weeks_to_go": 17,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-19",
+      "module": "return",
+      "kind": "practice",
+      "title": "Run tall and relaxed",
+      "learn": "A few simple form cues: posture, arms, and quick, light steps.",
+      "due_weeks_to_go": 17,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-20",
+      "module": "return",
+      "kind": "science",
+      "title": "Tendons are slow learners",
+      "learn": "Why tendons get stronger more slowly than muscles, and why that matters when you come back.",
+      "due_weeks_to_go": 17,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-21",
+      "module": "return",
+      "kind": "mindset",
+      "title": "Rest without guilt",
+      "learn": "Why rest days and lighter weeks are part of the plan, not a break from it.",
+      "due_weeks_to_go": 16,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-22",
+      "module": "return",
+      "kind": "practice",
+      "title": "Pain and illness: when to stop",
+      "learn": "Which aches are normal, the clear stop signs, and when to see a physio or doctor.",
+      "due_weeks_to_go": 16,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-23",
+      "module": "return",
+      "kind": "science",
+      "title": "Sleep: where you get stronger",
+      "learn": "What your body repairs while you sleep, and how much sleep a runner needs.",
+      "due_weeks_to_go": 16,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-24",
+      "module": "return",
+      "kind": "mindset",
+      "title": "Run your own race",
+      "learn": "Why comparing yourself with other runners does not help, and how to judge your own progress.",
+      "due_weeks_to_go": 16,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-25",
       "module": "base",
       "kind": "practice",
       "title": "Harder runs, done right",
@@ -162,7 +270,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-14",
+      "id": "lesson-26",
       "module": "base",
       "kind": "science",
       "title": "Heart rate and zones",
@@ -171,124 +279,259 @@
       "status": "planned"
     },
     {
-      "id": "lesson-15",
+      "id": "lesson-27",
       "module": "base",
       "kind": "mindset",
       "title": "Calm when it gets hard",
       "learn": "How to stay relaxed when a run hurts a little, with your breath and a few simple words.",
-      "due_weeks_to_go": 14,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-16",
-      "module": "base",
-      "kind": "practice",
-      "title": "Your paces",
-      "learn": "Easy, steady and race pace for goals A, B and C, with a pace calculator.",
-      "due_weeks_to_go": 14,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-17",
-      "module": "base",
-      "kind": "science",
-      "title": "Sleep: where you get stronger",
-      "learn": "What your body repairs while you sleep, and how much sleep a runner needs.",
-      "due_weeks_to_go": 13,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-18",
-      "module": "base",
-      "kind": "mindset",
-      "title": "Rest without guilt",
-      "learn": "Why rest days and lighter weeks are part of the plan, not a break from it.",
-      "due_weeks_to_go": 13,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-19",
-      "module": "base",
-      "kind": "practice",
-      "title": "Food for training",
-      "learn": "What to eat before and after runs, with normal food and no strict rules.",
-      "due_weeks_to_go": 12,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-20",
-      "module": "base",
-      "kind": "science",
-      "title": "Running form and economy",
-      "learn": "How steps per minute, posture and relaxed arms make each km cost less energy.",
-      "due_weeks_to_go": 12,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-21",
-      "module": "build",
-      "kind": "mindset",
-      "title": "Talk to yourself like a coach",
-      "learn": "How short, kind phrases help you keep going, and what research says about it.",
-      "due_weeks_to_go": 11,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-22",
-      "module": "build",
-      "kind": "practice",
-      "title": "Drinks and gels on the run",
-      "learn": "How to practise drinking and eating on long runs, so your stomach is ready on race day.",
-      "due_weeks_to_go": 11,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-23",
-      "module": "build",
-      "kind": "science",
-      "title": "Why muscles get sore",
-      "learn": "Sore legs a day or two after a hard run: what causes it, and what helps.",
-      "due_weeks_to_go": 10,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-24",
-      "module": "build",
-      "kind": "mindset",
-      "title": "Bad runs are normal",
-      "learn": "Why some runs feel awful for no clear reason, and how to let them go.",
-      "due_weeks_to_go": 10,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-25",
-      "module": "build",
-      "kind": "practice",
-      "title": "Pain and illness: when to stop",
-      "learn": "Which aches are normal, the clear stop signs, and when to see a physio or doctor.",
-      "due_weeks_to_go": 9,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-26",
-      "module": "build",
-      "kind": "science",
-      "title": "Heat, sweat and cooling",
-      "learn": "How your body cools itself, why warm days feel harder, and how much you sweat.",
-      "due_weeks_to_go": 9,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-27",
-      "module": "build",
-      "kind": "mindset",
-      "title": "Race nerves are useful",
-      "learn": "Why nerves before a race help you, and a short routine to keep them calm.",
-      "due_weeks_to_go": 8,
+      "due_weeks_to_go": 15,
       "status": "planned"
     },
     {
       "id": "lesson-28",
+      "module": "base",
+      "kind": "practice",
+      "title": "Your paces",
+      "learn": "Easy, steady and race pace for goals A, B and C, with a pace calculator.",
+      "due_weeks_to_go": 15,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-29",
+      "module": "base",
+      "kind": "science",
+      "title": "Out of breath: what is going on",
+      "learn": "What happens when you breathe hard, and why it is about carbon dioxide more than oxygen.",
+      "due_weeks_to_go": 14,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-30",
+      "module": "base",
+      "kind": "mindset",
+      "title": "Talk to yourself like a coach",
+      "learn": "How short, kind phrases help you keep going, and what research says about it.",
+      "due_weeks_to_go": 14,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-31",
+      "module": "base",
+      "kind": "practice",
+      "title": "Running up and down hills",
+      "learn": "How to run hills with less effort, and why they make your legs stronger.",
+      "due_weeks_to_go": 14,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-32",
+      "module": "base",
+      "kind": "science",
+      "title": "Running form and economy",
+      "learn": "How steps per minute, posture and relaxed arms make each km cost less energy.",
+      "due_weeks_to_go": 14,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-33",
+      "module": "base",
+      "kind": "mindset",
+      "title": "Bad runs are normal",
+      "learn": "Why some runs feel awful for no clear reason, and how to let them go.",
+      "due_weeks_to_go": 13,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-34",
+      "module": "base",
+      "kind": "practice",
+      "title": "Food for training",
+      "learn": "What to eat before and after runs, with normal food and no strict rules.",
+      "due_weeks_to_go": 13,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-35",
+      "module": "base",
+      "kind": "science",
+      "title": "Why muscles get sore",
+      "learn": "Sore legs a day or two after a hard run: what causes it, and what helps.",
+      "due_weeks_to_go": 13,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-36",
+      "module": "base",
+      "kind": "mindset",
+      "title": "When motivation drops",
+      "learn": "Why motivation comes and goes, and why a plan carries you when it is low.",
+      "due_weeks_to_go": 13,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-37",
+      "module": "base",
+      "kind": "practice",
+      "title": "Strength, level two",
+      "learn": "Harder gym work for runners: moves on one leg, and stronger calves.",
+      "due_weeks_to_go": 12,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-38",
+      "module": "base",
+      "kind": "science",
+      "title": "Fat burning, explained",
+      "learn": "How easy runs teach your body to use more fat, and what the fat burning zone really means.",
+      "due_weeks_to_go": 12,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-39",
+      "module": "base",
+      "kind": "mindset",
+      "title": "Look back to look forward",
+      "learn": "How to look back at what you have done so far, and why it builds confidence.",
+      "due_weeks_to_go": 12,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-40",
+      "module": "base",
+      "kind": "practice",
+      "title": "Drinks and gels on the run",
+      "learn": "How to practise drinking and eating on long runs, so your stomach is ready on race day.",
+      "due_weeks_to_go": 12,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-41",
+      "module": "build",
+      "kind": "science",
+      "title": "Heat, sweat and cooling",
+      "learn": "How your body cools itself, why warm days feel harder, and how much you sweat.",
+      "due_weeks_to_go": 11,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-42",
+      "module": "build",
+      "kind": "mindset",
+      "title": "Your brain and tiredness",
+      "learn": "What research says about the brain's part in tiredness, and why you often have more left than you think.",
+      "due_weeks_to_go": 11,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-43",
+      "module": "build",
+      "kind": "practice",
+      "title": "Quick feet: short bursts of speed",
+      "learn": "How to add a few short, relaxed bursts of speed after an easy run, and why they help.",
+      "due_weeks_to_go": 11,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-44",
+      "module": "build",
+      "kind": "science",
+      "title": "The side stitch",
+      "learn": "What a stitch is, what research says causes it, and how to make it go away.",
+      "due_weeks_to_go": 11,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-45",
+      "module": "build",
+      "kind": "mindset",
+      "title": "What you can control",
+      "learn": "Weather, crowds and nerves: how to put your energy into what you can control.",
+      "due_weeks_to_go": 10,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-46",
+      "module": "build",
+      "kind": "practice",
+      "title": "Run by feel, pace and heart rate",
+      "learn": "How to use how you feel, your watch and your heart rate together, and when to trust which.",
+      "due_weeks_to_go": 10,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-47",
+      "module": "build",
+      "kind": "science",
+      "title": "Caffeine and running",
+      "learn": "What coffee does for endurance, what research says, and why you test it in training first.",
+      "due_weeks_to_go": 10,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-48",
+      "module": "build",
+      "kind": "mindset",
+      "title": "Race nerves are useful",
+      "learn": "Why nerves before a race help you, and a short routine to keep them calm.",
+      "due_weeks_to_go": 10,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-49",
+      "module": "build",
+      "kind": "practice",
+      "title": "Warm up for a race",
+      "learn": "A short warm up before a race, and why racing needs more than a training run.",
+      "due_weeks_to_go": 9,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-50",
+      "module": "build",
+      "kind": "science",
+      "title": "What limits your speed",
+      "learn": "The most oxygen your body can use, and the point where effort climbs fast.",
+      "due_weeks_to_go": 9,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-51",
+      "module": "build",
+      "kind": "mindset",
+      "title": "Pacing with your head",
+      "learn": "How to hold back in the first km when everyone around you speeds off.",
+      "due_weeks_to_go": 9,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-52",
+      "module": "build",
+      "kind": "practice",
+      "title": "Long runs with some race pace",
+      "learn": "How to add a few km at your goal pace to a long run, and when.",
+      "due_weeks_to_go": 9,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-53",
+      "module": "build",
+      "kind": "science",
+      "title": "Weather, wind and your race time",
+      "learn": "How heat, wind and hills change a race time, with the numbers.",
+      "due_weeks_to_go": 8,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-54",
+      "module": "build",
+      "kind": "mindset",
+      "title": "A test, not a verdict",
+      "learn": "How to race your test half to learn, not to judge yourself.",
+      "due_weeks_to_go": 8,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-55",
       "module": "build",
       "kind": "practice",
       "title": "Your test race",
@@ -297,7 +540,34 @@
       "status": "planned"
     },
     {
-      "id": "lesson-29",
+      "id": "lesson-56",
+      "module": "build",
+      "kind": "science",
+      "title": "Muscle damage and repair",
+      "learn": "What a hard race does to your muscle fibres, and how they repair.",
+      "due_weeks_to_go": 8,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-57",
+      "module": "build",
+      "kind": "mindset",
+      "title": "Why you run, revisited",
+      "learn": "Look back at your why from lesson 3, now that the big weeks are close.",
+      "due_weeks_to_go": 7,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-58",
+      "module": "build",
+      "kind": "practice",
+      "title": "The week after your test race",
+      "learn": "How to recover after racing a half marathon, and get back to training.",
+      "due_weeks_to_go": 7,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-59",
       "module": "build",
       "kind": "science",
       "title": "What your test race predicts",
@@ -306,7 +576,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-30",
+      "id": "lesson-60",
       "module": "build",
       "kind": "mindset",
       "title": "Choose your goal",
@@ -315,7 +585,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-31",
+      "id": "lesson-61",
       "module": "peak",
       "kind": "practice",
       "title": "The biggest long runs",
@@ -324,7 +594,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-32",
+      "id": "lesson-62",
       "module": "peak",
       "kind": "science",
       "title": "The wall",
@@ -333,34 +603,88 @@
       "status": "planned"
     },
     {
-      "id": "lesson-33",
+      "id": "lesson-63",
       "module": "peak",
       "kind": "mindset",
       "title": "Run the race in your head first",
       "learn": "How to picture the race, the hard parts and your answers, so race day feels familiar.",
-      "due_weeks_to_go": 5,
+      "due_weeks_to_go": 6,
       "status": "planned"
     },
     {
-      "id": "lesson-34",
+      "id": "lesson-64",
       "module": "peak",
       "kind": "practice",
       "title": "Shoes and kit",
       "learn": "What to wear on race day, and why you test every item on a long run first.",
+      "due_weeks_to_go": 6,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-65",
+      "module": "peak",
+      "kind": "science",
+      "title": "Your energy store, in numbers",
+      "learn": "How much carbohydrate your muscles store, and how long it lasts at race pace.",
       "due_weeks_to_go": 5,
       "status": "planned"
     },
     {
-      "id": "lesson-35",
+      "id": "lesson-66",
+      "module": "peak",
+      "kind": "mindset",
+      "title": "Handle the bad patch",
+      "learn": "What to do when a bad patch comes in a long run or the race, and why it often passes.",
+      "due_weeks_to_go": 5,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-67",
+      "module": "peak",
+      "kind": "practice",
+      "title": "A dress rehearsal",
+      "learn": "Use one long run to practise race morning: breakfast, kit, pace and drinks.",
+      "due_weeks_to_go": 5,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-68",
       "module": "peak",
       "kind": "science",
       "title": "Why an even pace is fastest",
       "learn": "The numbers behind pacing: why a fast start costs more than it gives.",
+      "due_weeks_to_go": 5,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-69",
+      "module": "peak",
+      "kind": "mindset",
+      "title": "Your three race words",
+      "learn": "Choose three short words to use in the race, and practise them now.",
       "due_weeks_to_go": 4,
       "status": "planned"
     },
     {
-      "id": "lesson-36",
+      "id": "lesson-70",
+      "module": "peak",
+      "kind": "practice",
+      "title": "Recovery: what works and what is hype",
+      "learn": "Foam rollers, massage, ice and compression: what helps, and what mostly does not.",
+      "due_weeks_to_go": 4,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-71",
+      "module": "peak",
+      "kind": "science",
+      "title": "Steps, stride and speed",
+      "learn": "The maths of running faster: speed is step length times steps per minute.",
+      "due_weeks_to_go": 4,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-72",
       "module": "peak",
       "kind": "mindset",
       "title": "Trust your training",
@@ -369,7 +693,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-37",
+      "id": "lesson-73",
       "module": "peak",
       "kind": "practice",
       "title": "Rest before the race",
@@ -378,7 +702,7 @@
       "status": "planned"
     },
     {
-      "id": "lesson-38",
+      "id": "lesson-74",
       "module": "peak",
       "kind": "science",
       "title": "What rest does to your body",
@@ -387,16 +711,43 @@
       "status": "planned"
     },
     {
-      "id": "lesson-39",
-      "module": "race",
+      "id": "lesson-75",
+      "module": "peak",
       "kind": "mindset",
       "title": "Restless legs, calm head",
       "learn": "Why you feel heavy and restless when you run less, and why that is a good sign.",
+      "due_weeks_to_go": 3,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-76",
+      "module": "peak",
+      "kind": "practice",
+      "title": "Getting to the start",
+      "learn": "How to plan the trip to the start, when to arrive, and what to bring.",
+      "due_weeks_to_go": 3,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-77",
+      "module": "race",
+      "kind": "science",
+      "title": "Eating for race day",
+      "learn": "How more carbohydrate in the last days fills your energy stores, with normal food.",
       "due_weeks_to_go": 2,
       "status": "planned"
     },
     {
-      "id": "lesson-40",
+      "id": "lesson-78",
+      "module": "race",
+      "kind": "mindset",
+      "title": "Use the crowd, keep your pace",
+      "learn": "How to enjoy the crowd's energy without speeding up too early.",
+      "due_weeks_to_go": 2,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-79",
       "module": "race",
       "kind": "practice",
       "title": "Your race plan",
@@ -405,16 +756,25 @@
       "status": "planned"
     },
     {
-      "id": "lesson-41",
+      "id": "lesson-80",
       "module": "race",
       "kind": "science",
-      "title": "Eating for race day",
-      "learn": "How more carbohydrate in the last days fills your energy stores, with normal food.",
+      "title": "The maths of your pace plan",
+      "learn": "How your goal time turns into a time for every km, and why small changes add up.",
+      "due_weeks_to_go": 2,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-81",
+      "module": "race",
+      "kind": "mindset",
+      "title": "Race day mind",
+      "learn": "Start slow, stay calm, and run the race in parts. And enjoy it.",
       "due_weeks_to_go": 1,
       "status": "planned"
     },
     {
-      "id": "lesson-42",
+      "id": "lesson-82",
       "module": "race",
       "kind": "practice",
       "title": "Race week and race morning",
@@ -423,20 +783,56 @@
       "status": "planned"
     },
     {
-      "id": "lesson-43",
+      "id": "lesson-83",
+      "module": "race",
+      "kind": "science",
+      "title": "A marathon, inside your body",
+      "learn": "A km by km tour of your body in a marathon: fuel, heat, heart and legs.",
+      "due_weeks_to_go": 1,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-84",
       "module": "race",
       "kind": "mindset",
-      "title": "Race day mind",
-      "learn": "Start slow, stay calm, and run the race in parts. And enjoy it.",
+      "title": "Whatever the clock says",
+      "learn": "How goals A, B and C help you finish proud, whatever the time.",
+      "due_weeks_to_go": 1,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-85",
+      "module": "race",
+      "kind": "practice",
+      "title": "The day before",
+      "learn": "What to do on the last day: a short easy run, good food, and an early night.",
       "due_weeks_to_go": 0,
       "status": "planned"
     },
     {
-      "id": "lesson-44",
+      "id": "lesson-86",
       "module": "race",
       "kind": "science",
       "title": "After the race",
       "learn": "How your body recovers after a marathon, and how to rest well in the weeks after.",
+      "due_weeks_to_go": 0,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-87",
+      "module": "race",
+      "kind": "mindset",
+      "title": "What comes next",
+      "learn": "The feelings after a big goal, and how to choose your next one.",
+      "due_weeks_to_go": 0,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-88",
+      "module": "race",
+      "kind": "practice",
+      "title": "Back to running",
+      "learn": "How to rest, walk and run again in the weeks after the marathon.",
       "due_weeks_to_go": 0,
       "status": "planned"
     }

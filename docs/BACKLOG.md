@@ -17,7 +17,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 ## Content
 
 - [ ] C-001 · Update the start time, the time limit and the course when the 2027 programme is out · due: 10 weeks to go · done when: race.json has the 2027 facts with a source, or they are checked again and still marked not confirmed
-- [ ] C-002 · Fill the race-week section: pace plan, race-week list and race morning plan · due: 1 week to go · done when: the race-week section shows them, built from lessons 40 and 42, and a script checks the pace plan
+- [ ] C-002 · Fill the race-week section: pace plan, race-week list and race morning plan · due: 1 week to go · done when: the race-week section shows them, built from lessons 79 and 82, and a script checks the pace plan
 
 ## Analysis
 

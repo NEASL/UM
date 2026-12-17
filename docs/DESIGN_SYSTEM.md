@@ -89,7 +89,7 @@ Use these classes. A new part needs the owner's yes.
 | Empty state | `empty`, `empty-icon` | A dashed box for "not here yet" |
 | Progress | `progress`, `progress-bar` | Lessons ready |
 | Lesson list | `module` (a `details` box), `lessons`, `lesson-row`, `lesson-kind` | The syllabus. One module is open: the one you are in now |
-| Lesson | `lesson`, `in-short`, `did-you-know`, `try`, `lesson-sources`, `lesson-back` | A ready lesson. Template: `docs/CONTENT_GUIDE.md` |
+| Lesson | `lesson`, `in-short`, `did-you-know`, `take-away`, `lesson-sources`, `lesson-back` | A ready lesson. Template: `docs/CONTENT_GUIDE.md` |
 | Finding | `finding`, `in-short` | One finding from the data. Template: `docs/CONTENT_GUIDE.md` |
 | Plain list | `plain-list` | A normal list with bullets |
 

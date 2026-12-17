@@ -28,7 +28,3 @@ The repo is public. The checks stop emails, phone numbers, GPS points and other 
 ## Where we stand
 
 `docs/STATUS.md`. The rules for the AI are in `AGENTS.md`.
-
-## One time setup
-
-In the repo settings, under Pages, set Source to **GitHub Actions**. Until then the site is not published.

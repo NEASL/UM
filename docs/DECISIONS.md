@@ -47,9 +47,9 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 
 ## Lessons
 
-23. **Two lessons a week, 44 in all**, from 21 weeks to go to race week. Reason: the owner wants a steady, rich syllabus. `make check` keeps it at two a week.
+23. **Four lessons a week, 88 in all**, from 21 weeks to go to race week. Reason: the owner wants a steady, rich syllabus, and many lessons are just to read and enjoy. `make check` keeps it at four a week. (Changed at 22 weeks to go: it was two a week.)
 24. **Three kinds of lesson, mixed: science, mindset and practice.** Science can be nerdy. Mindset gives a tool for the head. Practice is the coach's pick of what to do. Never three of one kind in a row. Reason: the owner asked for this mix.
-25. **One template for every lesson**, whatever its kind: in short, how it works, did you know, what it means for you, try this week, sources. `make check` enforces it. Reason: the same shape every time makes lessons easy to read and the voice stays the same.
+25. **One template for every lesson**, whatever its kind: in short, how it works, did you know, what it means for you, take it with you, sources. "Take it with you" asks for action only in a practice lesson. `make check` enforces it. Reason: the same shape every time makes lessons easy to read and the voice stays the same.
 26. **The syllabus is the coach's task list.** Planned lessons are tasks; there is no copy in the backlog. Reason: one place for each thing.
 
 ## The agents
@@ -60,4 +60,4 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 30. **iPhone first.** The page is built and tested for an iPhone in one hand, then tablet and desktop.
 31. **Commit messages never mention the session, the AI or its tools.** No session links, no `Co-Authored-By`, no "Generated with". The owner asked for this. A commit-msg hook cleans each message, and `make push` and `make check` refuse a commit that still has such a line.
 32. **Runs stop at once when there is nothing to do.** `make anything-new` says YES or NO first. A data run only works when there is new data or a request. A coach run only works when lessons are due. Reason: the runs are scheduled, and a run with nothing to do should cost nothing.
-33. **Rhythm: coach twice a week (one lesson each time), data once a week, maintain once a week.** The data run stops at once when there is no new data. Reason: the owner's choice.
+33. **Rhythm: coach twice a week (two lessons each time), data once a week, maintain once a week.** The data run stops at once when there is no new data. Reason: the owner's choice.

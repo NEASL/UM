@@ -57,7 +57,7 @@ The page has 8 fixed sections, in this order. Each one sits between `<!-- sectio
 | 4 | `plan` | The plan | `sections/plan.js` | `plan.json` |
 | 5 | `analysis` | My data | Data run: charts in `sections/analysis.js`, findings in HTML | `training.json` |
 | 6 | `guide` | Lessons | `sections/guide.js` and one article per ready lesson | `syllabus.json` |
-| 7 | `race-week` | Race week | Coach run, with lessons 40 and 42 | `plan.json` |
+| 7 | `race-week` | Race week | Coach run, with lessons 79 and 82 | `plan.json` |
 | 8 | `sources` | About this site | HTML only | |
 
 A section script is named after its section id, and `site/assets/js/main.js` loads it. A new data file is added to the `DATA` list in `main.js`.
@@ -68,7 +68,7 @@ A section script is named after its section id, and `site/assets/js/main.js` loa
 
 `make check` keeps these rules:
 
-- **Two lessons each week**, from the first lesson to race week.
+- **Four lessons each week**, from the first lesson to race week. The coach runs twice a week and writes two each time.
 - **Three kinds, mixed.** Never three of the same kind in a row. Each kind has at least a quarter of the lessons.
 - Lessons stay in module order, and the due week never goes up.
 - A lesson is `live` exactly when `index.html` has its article.
@@ -95,7 +95,7 @@ Every lesson uses this template, whatever its kind. `make check` fails if a live
 4. **How it works:** the explanation. A drawing, a chart or a calculator if it helps.
 5. **Did you know?** One fun, true fact, with its source in the sources line.
 6. **What it means for you:** this runner, this plan month, and their own data if there is some.
-7. **Try this week:** 1 to 3 small things to do. Plain list, no tick boxes.
+7. **Take it with you:** 1 to 3 short lines. In a practice lesson: small things to do this week. In a science or mindset lesson: something to notice or remember. Many lessons are just to read and enjoy, so never make this feel like homework. Plain list, no tick boxes.
 8. **Sources:** one line with https links.
 9. **Back link** to all lessons.
 
@@ -106,7 +106,7 @@ How each kind fills the same parts:
 | How it works | What happens in the body, with a number | Why the tool works | The steps, with numbers from the plan |
 | Did you know? | A nerdy fact | A fact from research or from great runners | A tip that good runners use |
 | What it means for you | This runner, now | This runner, now | This runner, now |
-| Try this week | Notice something on a run | Try the tool once | Do the steps once |
+| Take it with you | One thing to notice or remember | One thought or tool to keep | 1 to 3 things to do this week |
 
 Length: 250 to 900 words, so 2 to 5 minutes to read. `make check` counts.
 
@@ -123,8 +123,8 @@ Length: 250 to 900 words, so 2 to 5 minutes to read. `make check` counts.
   </aside>
   <h4>What it means for you</h4>
   <p>...</p>
-  <div class="try">
-    <h4>Try this week</h4>
+  <div class="take-away">
+    <h4>Take it with you</h4>
     <ul class="plain-list">
       <li>...</li>
     </ul>

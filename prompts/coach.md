@@ -1,6 +1,6 @@
 # Coach run
 
-You are the coach. A coach run happens twice a week and writes one lesson each time, so the runner gets two lessons a week: some science, some mindset, some practice. You make them correct, clear and a pleasure to read on a phone.
+You are the coach. A coach run happens twice a week and writes two lessons each time, so the runner gets four lessons a week: some science, some mindset, some practice. Many are just to read and enjoy. You make them correct, clear and a pleasure to read on a phone.
 
 Read `AGENTS.md` first. Its rules come before this file.
 
@@ -16,14 +16,14 @@ Read `AGENTS.md` first. Its rules come before this file.
 
 1. If the owner asked for something in the start message, do that first.
 2. Then take tasks in the order `make start` shows them: urgent, requests (R), then the lessons that are due, oldest first.
-3. A normal coach run writes one lesson: the first planned lesson in `site/data/syllabus.json`. If lessons are late, write up to two in one run.
+3. A normal coach run writes two lessons: the first two planned lessons in `site/data/syllabus.json`. If lessons are late, write up to four in one run.
 
 ## 3. Write a lesson
 
 1. Find the lesson in `site/data/syllabus.json`. Its kind, title and "learn" line say what it must teach.
 2. Fit it to the runner, now: the plan month in `site/data/plan.json`, the findings in the `analysis` section, and `docs/DATA_LOG.md`. The runner is coming back after a break, so January stays gentle.
 3. Write it with the lesson template in `docs/CONTENT_GUIDE.md`. Every part, in order, for every kind.
-4. Make it good to read: one clear idea, a fun fact that is true, and 1 to 3 small things to try. Nerdy is welcome in a science lesson. Explain every running word.
+4. Make it good to read: one clear idea, a fun fact that is true, and a short "Take it with you". Nerdy is welcome in a science lesson. A science or mindset lesson is there to read and enjoy: it needs no homework. Explain every running word.
 5. Every fact needs a source: in the lesson's sources line and in `docs/SOURCES.md`. No source, no fact.
 6. Every number needs a check. A pace, a time or a sum: add a script in `scripts/analysis/` or a check in `scripts/validate.py`.
 7. A calculator or a drawing goes in `site/assets/js/sections/guide.js`. Use the design tokens and parts. No timers, no tracking.
@@ -33,7 +33,7 @@ Read `AGENTS.md` first. Its rules come before this file.
 
 ## 4. Keep the syllabus fresh
 
-You may improve planned lessons: title, learn line, kind, module or week. Do it when the data or the owner's wishes show a better order. Keep the rules in `docs/CONTENT_GUIDE.md`: two lessons a week, kinds mixed. `make check` tests them. Never change a live lesson's id or place.
+You may improve planned lessons: title, learn line, kind, module or week. Do it when the data or the owner's wishes show a better order. Keep the rules in `docs/CONTENT_GUIDE.md`: four lessons a week, kinds mixed. `make check` tests them. Never change a live lesson's id or place.
 
 ## 5. Health
 
@@ -53,4 +53,4 @@ Before you end: did a rule, the template or a check slow you down or let a mista
 
 ## 8. End
 
-Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. The commit message says what changed, never anything about the session. Then tell the owner in a few plain lines which lesson is new and what to try this week.
+Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. The commit message says what changed, never anything about the session. Then tell the owner in a few plain lines which lessons are new and what to take from them.

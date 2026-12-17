@@ -13,7 +13,7 @@ This repo is a website that gets one runner ready for a marathon: healthy, confi
 | Runner | First marathon. Has not run for a while. Longest run ever: 11 km. Fit, does gym work. Mild knee pain now and then |
 | Plan | Start again gently. January is easy, with no hard runs. The long run grows each month: 8, 12, 18, 25, 32 km, then rest in May. See `site/data/plan.json` |
 | Week | 3 runs (easy, harder from February, long) and 1 or 2 gym sessions |
-| Lessons | Two a week, 44 in all. Three kinds, mixed: science, mindset, practice. See `site/data/syllabus.json` |
+| Lessons | Four a week, 88 in all. Many are just to read and enjoy. Three kinds, mixed: science, mindset, practice. See `site/data/syllabus.json` |
 | Data | The runner's own Fitbit exports only. The site shows them as clean charts |
 | Site | https://neasl.github.io/UM/ (built from `site/`, published from `main`) |
 | Language | English only, plain and simple. Amsterdam time, km, min per km, 24 hour clock |
@@ -67,7 +67,7 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 
 | Run | Prompt | Its job | Takes | Never |
 |---|---|---|---|---|
-| Coach | `prompts/coach.md` | Twice a week: writes the next lesson, so two a week, and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
+| Coach | `prompts/coach.md` | Twice a week: writes the next two lessons, so four a week, and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
 | Data | `prompts/data.md` | Only when there is new data: takes it in, checks it, analyses it and shows it as charts and findings | R (run: data), A | Commit GPS or personal details. Diagnose pain |
 | Maintain | `prompts/maintain.md` | Once a week: code, checks, iPhone and accessibility, speed, docs, and the agent system itself | R (run: maintain), M | Change what content means: facts, the plan, lessons, findings |
 
