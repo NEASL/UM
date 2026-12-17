@@ -45,3 +45,11 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - Each month has one short, simple goal. make check keeps it to 14 words and checks the learning month.
 - Lessons now use the runner's own data when it helps, and stay realistic: the coach and data prompts, the template and the rules say how.
 - The first 12 lessons are in a new order: no running lessons before January. A-002 now checks the first two weeks of running.
+
+## Run 007 · maintain · 22 weeks to go
+
+- New design "Calm and clear", with the owner's yes: the Inter font, six text sizes, three weights, space in steps of 4 px, warm colours and thin lines instead of boxes.
+- The page has five views now: Today, Plan, Lessons, My data and Race. A tab bar at the bottom on an iPhone, tabs in the header from 720 px. Old links, the back button, print and the page without JavaScript all work.
+- A ready lesson opens as a reading page. It was designed with a sample lesson in a scratch copy, which was not committed.
+- make check now tests the views, the type scale, the weights, the spacing and the font preload. Two new entries in docs/ISSUES.md.
+- Tested in Chromium only. M-002 (Safari's engine) matters more now; M-006 watches the 400 KB limit.
