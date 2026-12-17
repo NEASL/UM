@@ -9,6 +9,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 - Put `URGENT` right after the id for health or safety: `- [ ] A-007 · URGENT · title · ...`
 - When a task is finished: `- [x] C-001 · title · done: 21 weeks to go`. Keep it in place.
 - Ids never change and are never used twice. A new task takes the next free number in its lane.
+- Any run may add a task to any lane. Saw something another run should do? Add it in that run's lane (AGENTS.md, section 11).
 
 ## Requests from me
 
@@ -30,7 +31,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 
 ## Maintenance
 
-- [ ] M-001 · Add a browser test that opens the page and fails on errors · due: 19 weeks to go · done when: make check and the deploy open the page at 390 px and 1280 px wide and fail on a console error, a missing section or sideways scroll
+- [ ] M-001 · Add a browser test that opens the page and fails on errors · due: 19 weeks to go · done when: make check and the deploy open the page at 390 px and 1280 px wide and fail on a console error, a missing section, sideways scroll or a tab that does not open its view
 - [ ] M-002 · Test the page in WebKit, the engine of Safari on iPhone · due: 18 weeks to go · done when: the page is checked in WebKit at iPhone size, light and dark, and every problem found is fixed or listed
 - [ ] M-003 · Add a check for outside links that no longer work · due: 16 weeks to go · done when: a script lists broken outside links and the maintain run fixes them
 - [ ] M-004 · Review the agent system after the first five runs · due: 17 weeks to go · done when: the session log is read, and the prompts, templates and checks are sharpened where runs lost time or made mistakes

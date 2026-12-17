@@ -27,6 +27,7 @@ This repo is a website that gets one runner ready for a marathon: healthy, confi
 - **Leave things better.** If something you touch is unclear or ugly, improve it.
 - **Improve the system.** If a prompt, template, check or doc slowed you down or let a mistake through, make it better in the same run. This is how the next agent does a better job than you did.
 - **Write down what you did,** so the next agent can carry on without guessing.
+- **Leave a note for the next run.** Saw something you cannot do now, or something that belongs to another run? Write it where that run will find it. Section 11 says where.
 - **Push finished work to `main`,** every run. Only `main` reaches the site.
 - **Ask the owner only about the owner's things:** the goal, the plan, the design, privacy, and what personal data the public may see. Write the question in `docs/BACKLOG.md` under "Questions for me" and go on with other work.
 
@@ -77,8 +78,8 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 2. **Catch up.** For each change since the last run: new data waits for a data run (say so to the owner if you are not the data run). A new request becomes an R task. An answer under "Questions for me" is acted on, then the question is removed.
 3. **Fix** whatever is broken.
 4. **Work.** Do 1 to 3 tasks, in the order `make start` shows. One finished task beats three half done.
-5. **Look.** Open the site with `make serve` at 390 px wide, in light and dark. Read your change as the runner would. No errors in the browser console.
-6. **Improve the system.** One small fix to a prompt, template, check or doc, if you found something that slowed you down. A bigger idea goes under "Ideas" in `docs/BACKLOG.md`.
+5. **Look.** Open the site with `make serve` at 390 px wide, in light and dark, in the tab you changed. Read your change as the runner would. No errors in the browser console.
+6. **Improve the system.** One small fix to a prompt, template, check or doc, if you found something that slowed you down. A bigger idea goes under "Ideas" in `docs/BACKLOG.md`. Leave notes for the other runs (section 11).
 7. **End.** Never skip this.
    1. Tick each finished task: `- [x] C-001 · title · done: 21 weeks to go`. A lesson is ticked by setting its status to `"live"`.
    2. Add a log entry at the bottom of `docs/SESSION_LOG.md`: a heading `## Run NNN · <run> · N weeks to go` and 3 to 5 short lines.
@@ -157,3 +158,19 @@ The job: get the runner to the start line ready, healthy and confident, and then
 - Scratch work, screenshots and test files stay outside the repo.
 - Commit messages: a short subject in the imperative, and if useful 1 to 3 lines on what and why. Nothing about the session, no links, no trailer lines (rule 14).
 - Push only to `main`, with `make push`.
+
+## 11. Leave notes for the next run
+
+Runs do not talk to each other. They talk through these files. Before you end, write down what you saw and could not finish, and what belongs to another run.
+
+| You found | Write it in | Who picks it up |
+|---|---|---|
+| Work for the coach, the data run or the maintain run | A task in that run's lane of `docs/BACKLOG.md`: C coach, A data, M maintain. The next free id, a due week and "done when" | That run: `make start` and `make next` list it |
+| Pain, injury, illness or a safety problem | That task with `URGENT`, and tell the owner when you end | The next run of that kind, before anything else |
+| A technical problem and its fix | `docs/ISSUES.md`: Problem, Fix, Remember | Every run that touches that part |
+| A question only the owner can answer | "Questions for me" in `docs/BACKLOG.md`, with the weeks to go | The owner |
+| An idea that needs the owner's yes | "Ideas" in `docs/BACKLOG.md` | The owner, then a maintain run |
+| What you did | `docs/SESSION_LOG.md` | The next run reads the last 3 entries |
+
+- A coach run starts when a C task or a lesson is due within a week, or is late. A data run starts only for new data, a request or an `URGENT` task, so an A task waits for the next export. A maintain run always starts.
+- Never leave a note only in a code comment, a commit message or a new file. `make check` stops new files in `docs/` and at the top of the repo.

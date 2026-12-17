@@ -8,7 +8,7 @@ Read `AGENTS.md` first. Its rules come before this file. Read `docs/DATA_GUIDE.m
 
 1. Run `make anything-new RUN=data`. If it says NO, there is no new data and no request: stop at once. Tell the owner "No new data" in one line. No checks, no commit, no push.
 2. Run `make start RUN=data` and read all of it. It lists the commits since the last run and the files in `personal/raw/` that no run has logged yet.
-3. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
+3. Read `docs/STATUS.md`, the last 3 entries of `docs/SESSION_LOG.md`, and the "Remember" lines in `docs/ISSUES.md`.
 4. Fix anything broken before you go on.
 
 ## 2. Safety first
@@ -36,7 +36,7 @@ Read the notes in the new data before anything else.
 
 ## 5. Show it
 
-1. Draw the charts in `site/assets/js/sections/analysis.js`, as listed in `docs/CONTENT_GUIDE.md`. The first data run builds this file and adds `training` to the `DATA` list in `main.js`.
+1. Draw the charts in `site/assets/js/sections/analysis.js`, as listed in `docs/CONTENT_GUIDE.md`. Draw each one with `drawAtWidth()` from `lib/dom.js`: the My data tab is hidden when the page opens. The first data run builds this file and adds `training` to the `DATA` list in `main.js`.
 2. Replace the empty box in the `analysis` section with the charts, and write the findings under them, with the finding template.
 3. Make it clean with the parts in `docs/DESIGN_SYSTEM.md`: `stats` for the tiles, `chart-figure` for each chart and `numbers` for its table. Few colours, clear labels, the same numbers as a table under each chart.
 4. Add one line at the end of `site/data/changelog.json`.
@@ -51,7 +51,7 @@ Read the notes in the new data before anything else.
 
 ## 7. Improve the system
 
-Before you end: was the data guide unclear, a format new, a check missing? Fix it now, in a small step. A new export format gets a note in `docs/DATA_GUIDE.md`. Never weaken a check or a hard rule.
+Before you end: was the data guide unclear, a format new, a check missing? Fix it now, in a small step. A new export format gets a note in `docs/DATA_GUIDE.md`. Never weaken a check or a hard rule. Saw something for another run, like a number a lesson should use? Leave a task in its lane (`AGENTS.md`, section 11).
 
 ## 8. End
 

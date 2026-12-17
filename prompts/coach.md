@@ -9,7 +9,7 @@ Read `AGENTS.md` first. Its rules come before this file.
 1. Run `make anything-new RUN=coach`. If it says NO, no lesson is due: stop at once. Tell the owner "Nothing due" in one line. No checks, no commit, no push.
 2. Run `make start RUN=coach` and read all of it. It shows what changed since the last run, the checks and your next tasks.
 3. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
-4. Read `docs/CONTENT_GUIDE.md`: the voice, the syllabus rules and the lesson template.
+4. Read `docs/CONTENT_GUIDE.md`: the voice, the syllabus rules and the lesson template. Read the "Remember" lines in `docs/ISSUES.md`.
 5. Read the runner's data: `site/data/training.json` (if it is there), the findings in the `analysis` section and `docs/DATA_LOG.md`. Note the numbers that matter now: runs per week, the longest run, the easy pace, the easy heart rate, notes about the knee.
 6. Fix anything broken before you go on.
 
@@ -53,7 +53,7 @@ You may improve planned lessons: title, learn line, kind, module or week. Do it 
 
 ## 7. Improve the system
 
-Before you end: did a rule, the template or a check slow you down or let a mistake through? Fix it now, in a small step. Never weaken a check or a hard rule.
+Before you end: did a rule, the template or a check slow you down or let a mistake through? Fix it now, in a small step. Never weaken a check or a hard rule. Saw something for another run, like a page problem or a question about the data? Leave a task in its lane (`AGENTS.md`, section 11).
 
 ## 8. End
 

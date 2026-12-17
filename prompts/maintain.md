@@ -18,7 +18,7 @@ Spend a few minutes on these before you pick a task:
 2. Read `docs/STATUS.md`. Is a lesson or task late? Is data waiting?
 3. Do the docs still match the code? `docs/CONTENT_GUIDE.md`, `docs/DESIGN_SYSTEM.md` and the tree in `AGENTS.md` most of all.
 
-Add what you find to `docs/BACKLOG.md` under "Maintenance", or fix it now if it is small.
+Add what you find to `docs/BACKLOG.md` under "Maintenance", or fix it now if it is small. Work for the coach or the data run goes in their lane (`AGENTS.md`, section 11).
 
 ## 3. Improve the agents
 
