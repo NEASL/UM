@@ -22,6 +22,28 @@ export function s(tag, attrs, ...children) {
   return build(document.createElementNS(SVG_NS, tag), attrs, children);
 }
 
+// Draw a chart at the real width of its box, and again when that width changes.
+// A box in a hidden view has no width yet: then the chart takes the width of the page column.
+// Use it for every chart and drawing: draw(width) builds the SVG at that width.
+export function drawAtWidth(box, draw) {
+  let last = 0;
+  const render = (width) => {
+    last = Math.round(width);
+    draw(last);
+  };
+  let width = box.getBoundingClientRect().width;
+  if (!width) {
+    const column = box.closest("main") || document.body;
+    const style = getComputedStyle(column);
+    width = column.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  }
+  render(width);
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (w > 0 && Math.abs(w - last) > 8) render(w);
+  }).observe(box);
+}
+
 // The small arrow at the end of a row that is a link.
 export function chevron() {
   return h("span", { class: "chevron", "aria-hidden": "true" });

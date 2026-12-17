@@ -372,6 +372,19 @@ a.lesson-title:focus-visible::after { outline: 2px solid var(--accent); outline-
 .lesson-back, .lesson-next { margin: var(--space-2) 0 0; font-size: var(--size-small); }
 .lesson-next { color: var(--muted); }
 
+/* a calculator in a lesson: a few fields and a result, in one quiet box */
+.calc { max-width: var(--measure); margin: var(--space-7) 0; padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.calc-field { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }
+.calc-field label { font-size: var(--size-small); color: var(--muted); }
+.calc input, .calc select {
+  width: 100%; min-height: var(--tap); padding: 0 var(--space-3);
+  border: 1px solid var(--control); border-radius: var(--radius-s);
+  background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums;
+}
+.calc input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--accent); }
+.calc-result { margin: 0; font-size: var(--size-heading); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.calc-result strong { color: var(--accent); }
+
 /* lists and the about blocks */
 .plain-list { max-width: var(--measure); margin: 0 0 var(--space-4); padding-left: 1.2em; }
 .plain-list li { margin-bottom: var(--space-2); padding-left: var(--space-1); }

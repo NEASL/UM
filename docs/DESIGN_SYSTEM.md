@@ -154,6 +154,7 @@ Use these classes. A new part needs the owner's yes.
 | Lesson list | `module`, `lessons`, `lesson-row`, `lesson-n`, `lesson-title`, `lesson-learn`, `lesson-meta` | The syllabus. One module is open: the one you are in now. A ready lesson is a link with a chevron |
 | Lesson | `lesson`, `in-short`, `did-you-know`, `take-away`, `lesson-sources`, `lesson-back`, `lesson-up`, `lesson-next` | A ready lesson, as a reading page. The page adds `lesson-up` (all lessons, at the top) and `lesson-next` (the next ready lesson). Template: `docs/CONTENT_GUIDE.md` |
 | Finding | `finding`, `in-short` | One finding from the data. Template: `docs/CONTENT_GUIDE.md` |
+| Calculator | `calc`, `calc-field`, `calc-result` | A calculator in a lesson: labelled fields, 44 px high, and the result in larger text. One quiet box. A drawing in a lesson uses `chart-figure` and `chart`, like a chart |
 | Plain list | `plain-list` | A normal list with soft bullets |
 | About | `about` | Three short blocks side by side from 720 px |
 | Footer | `site-foot` | One quiet line |
@@ -168,7 +169,7 @@ How the lesson parts look:
 ## Charts
 
 1. SVG only, drawn by our own JavaScript with `s()` from `lib/dom.js`. No chart library.
-2. Draw at the real width of the box, and again when the width changes. Never scale the text with the drawing.
+2. Draw with `drawAtWidth(box, draw)` from `lib/dom.js`. It draws at the real width of the box, again when the width changes, and at the width of the column while the view is hidden. Never scale the text with the drawing. `make check` stops a section script that draws an SVG without it.
 3. No box around a chart. A short title above it (`chart-title`), in small muted text.
 4. Bars: `--surface-2` with round tops and no outline. The bar for "now" is `--accent`. A target or the race is a dashed outline in `--control`.
 5. Lines: 2 px in `--accent`, round joins, a small dot per week. A target is a dashed line in `--control`.

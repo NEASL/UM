@@ -148,7 +148,7 @@ Length: 250 to 900 words, so 2 to 5 minutes to read. `make check` counts.
 ```
 
 - Put the article in the `guide` section, after the comment `<!-- lessons: ... -->`, in syllabus order.
-- A calculator or a drawing: put its code in `sections/guide.js`, give its box an id like `lesson-16-calc`, and check its sums with a script. Form fields use the design tokens and are at least 16 px, so an iPhone does not zoom in.
+- A calculator or a drawing: put its code in `sections/guide.js`, give its box an id like `lesson-16-calc`, and check its sums with a script. A calculator uses the `calc` part. A drawing uses `chart-figure` and is drawn with `drawAtWidth()` (`docs/DESIGN_SYSTEM.md`, Charts). Form fields are at least 16 px, so an iPhone does not zoom in. Never put an `h4` inside them: the four lesson parts are the only `h4` titles.
 - When a lesson is live: set its status to `"live"`, add a line to `changelog.json`, and add its sources to `docs/SOURCES.md`.
 
 ## The runner's data: charts and findings
@@ -172,7 +172,7 @@ List the weeks oldest first. Leave a field out when it is not known. A week with
 
 ### The charts
 
-Drawn by `sections/analysis.js`, in this order. Each follows the chart rules in `docs/DESIGN_SYSTEM.md`.
+Drawn by `sections/analysis.js`, in this order. Each follows the chart rules in `docs/DESIGN_SYSTEM.md` and is drawn with `drawAtWidth()` from `lib/dom.js`, because the My data tab is hidden when the page opens.
 
 1. **Four tiles** (the `stats` part): runs so far, km so far, longest run, and weeks with 3 runs.
 2. **Distance per week:** bars, the week you are in is the accent colour.

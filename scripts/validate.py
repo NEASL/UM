@@ -514,6 +514,12 @@ def check_js() -> None:
         for call in re.findall(r"fetch\(\s*([`'\"][^`'\"]*)", code):
             if not call[1:].startswith("data/"):
                 fail(f"{name}: fetch() may only load files from data/")
+        if (
+            script.parent.name == "sections"
+            and re.search(r"\bs\(\s*[\"']svg[\"']", code)
+            and "drawAtWidth" not in code
+        ):
+            fail(f"{name}: draws an SVG. Use drawAtWidth() from lib/dom.js, so it fits a hidden view too")
         if re.search(r"font-?(size|weight)", code, re.I):
             fail(f"{name}: set text sizes and weights in style.css with the type tokens, not in code")
         if "innerHTML" in code or "eval(" in code:

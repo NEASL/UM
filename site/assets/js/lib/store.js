@@ -1,4 +1,4 @@
-// Small wrapper around localStorage. Everything you tick is saved in this browser only.
+// Small wrapper around localStorage. A setting you choose, like a calculator value, is saved in this browser only.
 const PREFIX = "rtu:";
 
 export function load(key, fallback) {
@@ -14,6 +14,6 @@ export function save(key, value) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
   } catch (error) {
-    /* Storage is off, for example in a private window. Ticks then last until you leave the page. */
+    /* Storage is off, for example in a private window. The setting then lasts until you leave the page. */
   }
 }

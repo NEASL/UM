@@ -37,8 +37,8 @@ Each entry: **Problem**, **Fix**, **Remember**.
 ## A chart in a hidden view was drawn at the wrong size
 
 - **Problem:** The plan chart is drawn when the data loads, often while the Plan view is hidden. A hidden box has no width, so the chart was drawn 260 px wide. On screen it was drawn again when the view opened, but in print it was stretched and its text grew almost three times.
-- **Fix:** `widthOf()` in `site/assets/js/sections/plan.js` uses the width of the column when the box is hidden. The SVG may shrink to fit (`max-width: 100%`), but it never grows.
-- **Remember:** A view that is not shown has no size. Measure the column, not the box, and never let an SVG grow past the size it was drawn at.
+- **Fix:** `drawAtWidth()` in `site/assets/js/lib/dom.js` uses the width of the column while the box is hidden, and draws again when the box gets its real width. The SVG may shrink to fit (`max-width: 100%`), but it never grows.
+- **Remember:** A view that is not shown has no size. Draw every chart and drawing with `drawAtWidth()`. `make check` stops a section script that draws an SVG without it.
 
 ## The browser's own jump to an address hid the header
 

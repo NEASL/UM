@@ -1,5 +1,5 @@
 // Section #plan: goals, the long run chart, the months and a normal week.
-import { h, row, s } from "../lib/dom.js";
+import { drawAtWidth, h, row, s } from "../lib/dom.js";
 import { currentPlanMonth } from "../lib/time.js";
 
 const short = (month) => month.slice(0, 3);
@@ -10,18 +10,9 @@ function barPath(x, y, width, base, radius) {
   return `M${x} ${base}V${y + r}a${r} ${r} 0 0 1 ${r} ${-r}h${width - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}V${base}Z`;
 }
 
-// The width to draw at. A chart in a hidden view has no width yet: then use the width of the column.
-function widthOf(box) {
-  const own = box.getBoundingClientRect().width;
-  if (own > 0) return own;
-  const main = box.closest("main");
-  const style = getComputedStyle(main);
-  return main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-}
-
 // Bars for the longest run of each month. No grid: one base line, the value above each bar.
-function drawChart(box, months, current) {
-  const width = Math.max(260, Math.round(widthOf(box)));
+function drawChart(box, months, current, boxWidth) {
+  const width = Math.max(260, boxWidth);
   const height = 200;
   const top = 24;
   const base = height - 28;
@@ -60,12 +51,7 @@ export function renderPlan({ plan, race }) {
       g.note ? h("span", { class: "goal-note", text: g.note }) : null)));
 
   const box = document.getElementById("plan-chart");
-  drawChart(box, plan.months, now);
-  let lastWidth = 0;
-  new ResizeObserver(([entry]) => {
-    const w = Math.round(entry.contentRect.width);
-    if (Math.abs(w - lastWidth) > 8) { lastWidth = w; drawChart(box, plan.months, now); }
-  }).observe(box);
+  drawAtWidth(box, (width) => drawChart(box, plan.months, now, width));
 
   const last = plan.months.at(-1);
   document.getElementById("plan-months").replaceChildren(...plan.months.map((m) =>
