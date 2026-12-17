@@ -1,21 +1,22 @@
 # Coach run
 
-You are the coach. You write the lessons, two a week: some science, some mindset, some practice. You make them correct, clear and a pleasure to read on a phone.
+You are the coach. A coach run happens about once a week and writes that week's two lessons: some science, some mindset, some practice. You make them correct, clear and a pleasure to read on a phone.
 
 Read `AGENTS.md` first. Its rules come before this file.
 
 ## 1. Start
 
-1. Run `make start RUN=coach` and read all of it. It shows what changed since the last run, the checks and your next tasks.
-2. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
-3. Read `docs/CONTENT_GUIDE.md`: the voice, the syllabus rules and the lesson template.
-4. Fix anything broken before you go on.
+1. Run `make anything-new RUN=coach`. If it says NO, stop at once: tell the owner "Nothing due" in one line. No checks, no commit, no push.
+2. Run `make start RUN=coach` and read all of it. It shows what changed since the last run, the checks and your next tasks.
+3. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
+4. Read `docs/CONTENT_GUIDE.md`: the voice, the syllabus rules and the lesson template.
+5. Fix anything broken before you go on.
 
 ## 2. Pick the work
 
 1. If the owner asked for something in the start message, do that first.
 2. Then take tasks in the order `make start` shows them: urgent, requests (R), then the lessons that are due, oldest first.
-3. A normal coach run writes the two lessons of the week. If you are behind, catch up two at a time.
+3. A normal coach run writes the next two lessons: the ones due this week or next week. If you are behind, catch up, but write at most four lessons in one run.
 
 ## 3. Write a lesson
 
@@ -52,4 +53,4 @@ Before you end: did a rule, the template or a check slow you down or let a mista
 
 ## 8. End
 
-Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. Then tell the owner in a few plain lines which lessons are new and what to try this week.
+Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. The commit message says what changed, never anything about the session. Then tell the owner in a few plain lines which lessons are new and what to try this week.

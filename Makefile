@@ -3,10 +3,13 @@ PYTHON ?= python3
 RUFF_VERSION := 0.17.7
 RUN ?=
 
-.PHONY: help start setup serve check next status push
+.PHONY: help anything-new start setup serve check next status push
 
 help: ## Show the commands
-	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-7s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
+
+anything-new: ## Is there work for this run? YES or NO. On NO, stop. RUN=coach, data or maintain
+	@cd scripts && $(PYTHON) start.py $(RUN) --anything-new
 
 start: setup ## Start a run: newest main, changes since the last run, checks, next tasks. RUN=coach, data or maintain
 	@cd scripts && $(PYTHON) start.py $(RUN)

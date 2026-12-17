@@ -6,10 +6,10 @@ Read `AGENTS.md` first. Its rules come before this file. Read `docs/DATA_GUIDE.m
 
 ## 1. Start
 
-1. Run `make start RUN=data` and read all of it. It lists the commits since the last run and the files in `personal/raw/` that no run has logged yet.
-2. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
-3. Fix anything broken before you go on.
-4. No new files and no open task? Tell the owner there is nothing new, and stop.
+1. Run `make anything-new RUN=data`. If it says NO, there is no new data and no request: stop at once. Tell the owner "No new data" in one line. No checks, no commit, no push.
+2. Run `make start RUN=data` and read all of it. It lists the commits since the last run and the files in `personal/raw/` that no run has logged yet.
+3. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
+4. Fix anything broken before you go on.
 
 ## 2. Safety first
 
@@ -54,4 +54,4 @@ Before you end: was the data guide unclear, a format new, a check missing? Fix i
 
 ## 8. End
 
-Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. Then tell the owner in a few plain lines what the data shows and what it means for this week.
+Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. The commit message says what changed, never anything about the session. Then tell the owner in a few plain lines what the data shows and what it means for this week.

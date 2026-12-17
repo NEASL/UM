@@ -23,7 +23,9 @@ from common import (
     SECTIONS,
     SITE,
     WEEKS,
+    git,
     log_entries,
+    noisy_lines,
     parse_backlog,
     read_json,
 )
@@ -75,7 +77,7 @@ def all_files() -> list[Path]:
 
 
 def text_files() -> list[Path]:
-    names = {"Makefile", ".gitignore", ".editorconfig", "pre-push"}
+    names = {"Makefile", ".gitignore", ".editorconfig", "pre-push", "commit-msg"}
     return [
         p
         for p in all_files()
@@ -125,6 +127,7 @@ REQUIRED = [
     "scripts/push.py",
     "scripts/start.py",
     ".githooks/pre-push",
+    ".githooks/commit-msg",
     ".github/workflows/deploy.yml",
 ]
 TOP_LEVEL = {
@@ -865,7 +868,7 @@ def check_privacy() -> None:
 
 # 10. Rules and prompts ----------------------------------------------------------------------
 
-HARD_RULES = 13  # AGENTS.md has at least this many hard rules. Add rules, never remove them.
+HARD_RULES = 14  # AGENTS.md has at least this many hard rules. Add rules, never remove them.
 PROMPT_MUSTS = ["AGENTS.md", "make start", "make push", "docs/CONTENT_GUIDE.md"]
 
 
@@ -883,6 +886,14 @@ def check_rules() -> None:
     hook = ROOT / ".githooks" / "pre-push"
     if hook.exists() and "make" not in hook.read_text(encoding="utf-8"):
         fail(".githooks/pre-push must run make check")
+    hook = ROOT / ".githooks" / "commit-msg"
+    if hook.exists() and "--clean-file" not in hook.read_text(encoding="utf-8"):
+        fail(".githooks/commit-msg must clean the message with scripts/push.py --clean-file")
+    # Commits that are not on origin/main yet: their messages must not talk about the session.
+    if git("rev-parse", "--verify", "--quiet", "origin/main"):
+        for commit in git("rev-list", "origin/main..HEAD").split():
+            for line in noisy_lines(git("log", "-1", "--format=%B", commit)):
+                fail(f"commit {commit[:7]}: remove '{line.strip()}' from its message (AGENTS.md, rule 14)")
 
 
 CHECKS = [

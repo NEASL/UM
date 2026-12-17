@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs on every commit. make start turns it on (git config core.hooksPath .githooks).
+# It removes session notes, links and trailer lines from the message, so a commit
+# message only says what changed and why. AGENTS.md, rule 14.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec python3 scripts/push.py --clean-file "$1"

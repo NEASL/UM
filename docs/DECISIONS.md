@@ -58,3 +58,6 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 28. **Checks are mandatory, everywhere.** `make start` turns on a pre-push hook that runs `make check`, `make push` runs it, and the deploy runs it again. Checks and hard rules may be added, never weakened or removed. Reason: the repo is public, so a mistake must be stopped before it is pushed.
 29. **Every run starts with `make start`**, which gets the newest `main` and shows every commit since the last run. Reason: the owner adds data and requests between runs, and no run may miss them.
 30. **iPhone first.** The page is built and tested for an iPhone in one hand, then tablet and desktop.
+31. **Commit messages never mention the session, the AI or its tools.** No session links, no `Co-Authored-By`, no "Generated with". The owner asked for this. A commit-msg hook cleans each message, and `make push` and `make check` refuse a commit that still has such a line.
+32. **Runs stop at once when there is nothing to do.** `make anything-new` says YES or NO first. A data run only works when there is new data or a request. A coach run only works when lessons are due. Reason: the runs are scheduled, and a run with nothing to do should cost nothing.
+33. **Rhythm: coach once a week (two lessons each time), maintain once a week, data when there is new data.** Reason: the owner's choice.

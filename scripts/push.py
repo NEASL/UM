@@ -3,8 +3,8 @@
 Steps, in this order:
 1. Stop if there is work that is not committed.
 2. Fetch origin/main and rebase onto it.
-3. Remove link lines and trailer lines from the new commit messages.
-4. Stop if a new commit has a personal email address as its author or committer.
+3. Clean the new commit messages: no session notes, no links, no trailer lines.
+4. Stop if a new commit has a personal email address, or a message that is still not clean.
 5. Run all checks (make check).
 6. Refresh docs/STATUS.md and commit it if it changed.
 7. Push to main. Retry up to 4 times if the network fails.
@@ -13,14 +13,12 @@ Steps, in this order:
 from __future__ import annotations
 
 import os
-import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
-from common import ROOT
-
-TRAILER = re.compile(r"^[A-Za-z][A-Za-z0-9-]*: .+$")
+from common import ROOT, clean_message, noisy_lines
 
 
 def git(*args: str, check: bool = True, stdin: str | None = None) -> str:
@@ -30,22 +28,23 @@ def git(*args: str, check: bool = True, stdin: str | None = None) -> str:
     return result.stdout.strip()
 
 
-def clean_message(message: str) -> str:
-    """Drop lines with links, and a last paragraph made only of 'Key: value' trailer lines."""
-    lines = [
-        line for line in message.strip().splitlines() if "http://" not in line and "https://" not in line
-    ]
-    paragraphs = "\n".join(lines).strip().split("\n\n")
-    if len(paragraphs) > 1 and all(TRAILER.match(line) for line in paragraphs[-1].splitlines()):
-        paragraphs = paragraphs[:-1]
-    return "\n\n".join(p.strip() for p in paragraphs if p.strip()) + "\n"
-
-
 def clean_head() -> None:
     message = git("log", "-1", "--format=%B")
     cleaned = clean_message(message)
     if cleaned.strip() != message.strip():
         git("commit", "--amend", "--no-verify", "--allow-empty", "-F", "-", stdin=cleaned)
+
+
+def clean_file(path: str) -> int:
+    """Used by .githooks/commit-msg: clean the message before the commit is made."""
+    file = Path(path)
+    cleaned = clean_message(file.read_text(encoding="utf-8"))
+    if not cleaned.strip():
+        print("Commit stopped: the message is empty once session notes and links are removed.")
+        print("Write what changed and why, in plain words.")
+        return 1
+    file.write_text(cleaned, encoding="utf-8")
+    return 0
 
 
 def retry(*args: str) -> None:
@@ -64,6 +63,8 @@ def main() -> int:
     if "--clean-head" in sys.argv:
         clean_head()
         return 0
+    if "--clean-file" in sys.argv:
+        return clean_file(sys.argv[sys.argv.index("--clean-file") + 1])
 
     print("1. Is all work committed?")
     if git("status", "--porcelain"):
@@ -95,7 +96,12 @@ def main() -> int:
             env={**os.environ, **env_editor},
         )
 
-    print("4. Are the commit emails private?")
+    print("4. Are the commits private and clean?")
+    for commit in git("rev-list", "origin/main..HEAD").split():
+        for line in noisy_lines(git("log", "-1", "--format=%B", commit)):
+            print(f"   Commit {commit[:7]} still talks about the session or has a link: {line}")
+            print("   Fix the message (git commit --amend), then run make push again.")
+            return 1
     for email in git("log", "--format=%ae%n%ce", "origin/main..HEAD").splitlines():
         if "noreply" not in email:
             print("   A new commit uses a personal email address. Fix it before you push:")

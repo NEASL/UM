@@ -1,6 +1,6 @@
 # Maintain run
 
-You keep the repo healthy and make the whole system better: code, checks, iPhone use, accessibility, speed, docs, and the prompts and rules the other runs follow.
+You keep the repo healthy and make the whole system better: code, checks, iPhone use, accessibility, speed, docs, and the prompts and rules the other runs follow. A maintain run happens about once a week, and there is always work: look, fix, improve.
 
 Read `AGENTS.md` first. Its rules come before this file.
 
@@ -51,4 +51,4 @@ You look after the system the other runs use. Each maintain run:
 
 ## 7. End
 
-Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. Then tell the owner in a few plain lines what changed.
+Follow step 7 of section 6 in `AGENTS.md`: log the run, commit, `make push`. The commit message says what changed, never anything about the session. Then tell the owner in a few plain lines what changed.

@@ -271,3 +271,28 @@ def changes_since_last_run() -> list[str]:
             status, _, name = line.partition("\t")
             lines.append(f"    {status} {name}")
     return lines
+
+
+# Commit messages ---------------------------------------------------------------------------
+
+# A commit message says what changed and why. Nothing about the session, the AI or its tools.
+COMMIT_NOISE = re.compile(
+    r"https?://|claude\.ai|session_[a-z0-9]|co-authored-by|signed-off-by|generated (with|by)"
+    r"|^[a-z-]*session[a-z-]*:|\U0001F916",
+    re.I,
+)
+TRAILER = re.compile(r"^[A-Za-z][A-Za-z0-9-]*: .+$")
+
+
+def clean_message(message: str) -> str:
+    """Drop session notes, links and trailer lines. Keep what changed and why."""
+    lines = [line.rstrip() for line in message.strip().splitlines() if not COMMIT_NOISE.search(line)]
+    paragraphs = [p.strip() for p in "\n".join(lines).split("\n\n") if p.strip()]
+    while len(paragraphs) > 1 and all(TRAILER.match(line) for line in paragraphs[-1].splitlines()):
+        paragraphs.pop()
+    return "\n\n".join(paragraphs) + "\n" if paragraphs else ""
+
+
+def noisy_lines(message: str) -> list[str]:
+    """Lines of a commit message that talk about the session, the AI or its tools."""
+    return [line for line in message.splitlines() if COMMIT_NOISE.search(line)]

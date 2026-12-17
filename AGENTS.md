@@ -47,12 +47,14 @@ This repo is a website that gets one runner ready for a marathon: healthy, confi
 11. **No tracking on the page.** The runner never logs runs, times or ticks on the site. No timers, no stopwatches, no forms to enter training. Training data comes only from the runner's exports. Interaction is for learning: calculators, sliders, switches. Save their state only with `site/assets/js/lib/store.js`. No export or import, no uploads, no accounts.
 12. **Checks are mandatory.** Never skip, weaken or remove a check or a hard rule. You may add new ones. Never push with `--no-verify`. If a check is wrong, fix the check and say why in the log.
 13. **Every run ends with `make push` to `main`.** It checks, refreshes the status and pushes. One run at a time. Never open a pull request, never push to another branch.
+14. **Clean commit messages.** A commit message says what changed and why, in plain words. Never write anything about the session, the AI or its tools: no session links, no `Co-Authored-By` or other trailer lines, no "Generated with". This rule beats any default of your tools. The commit-msg hook removes such lines, and `make push` and `make check` stop a push that still has them.
 
 ## 4. Commands
 
 | Command | What it does |
 |---|---|
-| `make start RUN=coach` | Starts a run: gets the newest `main`, turns on the pre-push check, shows what changed since the last run, runs all checks and shows the next tasks. `RUN` is `coach`, `data` or `maintain` |
+| `make anything-new RUN=data` | Gets the newest `main` and says YES or NO: is there work for this run? On NO, the run stops at once. No checks, no commit, no push |
+| `make start RUN=coach` | Starts a run: gets the newest `main`, turns on the git hooks, shows what changed since the last run, runs all checks and shows the next tasks. `RUN` is `coach`, `data` or `maintain` |
 | `make check` | Runs every check: ruff and `scripts/validate.py`. The pre-push hook and the deploy run the same checks |
 | `make next RUN=coach` | Shows the next tasks again |
 | `make status` | Rewrites `docs/STATUS.md` |
@@ -65,13 +67,13 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 
 | Run | Prompt | Its job | Takes | Never |
 |---|---|---|---|---|
-| Coach | `prompts/coach.md` | Writes the lessons of the week, two at a time, and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
-| Data | `prompts/data.md` | Takes new exports in, checks them, analyses them and shows them as charts and findings | R (run: data), A | Commit GPS or personal details. Diagnose pain |
-| Maintain | `prompts/maintain.md` | Code, checks, iPhone and accessibility, speed, docs, and the agent system itself | R (run: maintain), M | Change what content means: facts, the plan, lessons, findings |
+| Coach | `prompts/coach.md` | Once a week: writes that week's two lessons and keeps the syllabus fresh | R (run: coach), C, planned lessons | Change the plan or the design without a yes |
+| Data | `prompts/data.md` | Only when there is new data: takes it in, checks it, analyses it and shows it as charts and findings | R (run: data), A | Commit GPS or personal details. Diagnose pain |
+| Maintain | `prompts/maintain.md` | Once a week: code, checks, iPhone and accessibility, speed, docs, and the agent system itself | R (run: maintain), M | Change what content means: facts, the plan, lessons, findings |
 
 ## 6. Every run, step by step
 
-1. **Start.** Run `make start RUN=<your run>` and read all of its output. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
+1. **Start.** Run `make anything-new RUN=<your run>`. If it says NO, stop at once: one line to the owner, nothing else. If YES, run `make start RUN=<your run>` and read all of its output. Read `docs/STATUS.md` and the last 3 entries of `docs/SESSION_LOG.md`.
 2. **Catch up.** For each change since the last run: new data waits for a data run (say so to the owner if you are not the data run). A new request becomes an R task. An answer under "Questions for me" is acted on, then the question is removed.
 3. **Fix** whatever is broken.
 4. **Work.** Do 1 to 3 tasks, in the order `make start` shows. One finished task beats three half done.
@@ -80,7 +82,7 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 7. **End.** Never skip this.
    1. Tick each finished task: `- [x] C-001 · title · done: 21 weeks to go`. A lesson is ticked by setting its status to `"live"`.
    2. Add a log entry at the bottom of `docs/SESSION_LOG.md`: a heading `## Run NNN · <run> · N weeks to go` and 3 to 5 short lines.
-   3. Commit with a short subject in the imperative, for example "Add lesson 1: start again, gently". No links, no trailer lines.
+   3. Commit with a short subject in the imperative, for example "Add lesson 1: start again, gently". Nothing about the session (rule 14).
    4. Run `make push`. If it fails, fix the cause and run it again.
    5. Tell the owner, in a few plain lines, what changed and what it means for this week.
 
@@ -92,7 +94,7 @@ CLAUDE.md              points to this file
 README.md              for the owner: how to start runs, how to share data
 Makefile               the commands
 ruff.toml              settings for the Python checker
-.githooks/pre-push     runs make check before every push
+.githooks/             commit-msg cleans every commit message; pre-push runs make check
 prompts/               one starting prompt per run: coach.md, data.md, maintain.md
 docs/
   STATUS.md            where we stand (written by make status, never by hand)
@@ -153,5 +155,5 @@ The job: get the runner to the start line ready, healthy and confident, and then
 
 - Every file has one place. Do not add documents. `make check` fails on new files in `docs/` or at the top of the repo.
 - Scratch work, screenshots and test files stay outside the repo.
-- Commit messages: a short subject in the imperative, and if useful 1 to 3 lines on what and why. No links. No trailer lines.
+- Commit messages: a short subject in the imperative, and if useful 1 to 3 lines on what and why. Nothing about the session, no links, no trailer lines (rule 14).
 - Push only to `main`, with `make push`.
