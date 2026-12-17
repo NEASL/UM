@@ -1,0 +1,63 @@
+{
+  "name": "HiPRO Utrecht Marathon",
+  "time_zone": "Europe/Amsterdam",
+  "facts": [
+    {
+      "id": "date",
+      "label": "Race day",
+      "value": "2027-05-23",
+      "text": "Sun 23 May 2027",
+      "status": "confirmed",
+      "source": "https://utrechtmarathon.com/en/",
+      "checked": "22 weeks to go"
+    },
+    {
+      "id": "start",
+      "label": "Start time",
+      "value": "10:30",
+      "text": "10:30",
+      "status": "not confirmed",
+      "note": "This was the start time in 2026. The 2027 times are not out yet.",
+      "source": "https://utrechtmarathon.com/en/event-info/",
+      "checked": "22 weeks to go"
+    },
+    {
+      "id": "distance",
+      "label": "Distance",
+      "value": 42.195,
+      "text": "42.195 km",
+      "status": "confirmed",
+      "source": "https://utrechtmarathon.com/en/",
+      "checked": "22 weeks to go"
+    },
+    {
+      "id": "cutoff",
+      "label": "Time limit",
+      "value": "5:30:00",
+      "text": "5 hours 30 minutes",
+      "status": "not confirmed",
+      "note": "This is 7:49 per km on average. Check again when the 2027 programme is out.",
+      "source": "https://utrechtmarathon.com/en/event-info/",
+      "checked": "22 weeks to go"
+    },
+    {
+      "id": "place",
+      "label": "Start and finish",
+      "value": "Utrecht Science Park",
+      "text": "Utrecht Science Park",
+      "status": "confirmed",
+      "source": "https://utrechtmarathon.com/en/register/utrecht-marathon",
+      "checked": "22 weeks to go"
+    },
+    {
+      "id": "course",
+      "label": "Course",
+      "value": "city centre, Dom tower, Houten",
+      "text": "Through the countryside near Utrecht and Houten, and through the old city centre, where you run under the Dom tower.",
+      "status": "not confirmed",
+      "note": "The organisers are still working on the 2027 course.",
+      "source": "https://utrechtmarathon.com/en/register/utrecht-marathon",
+      "checked": "22 weeks to go"
+    }
+  ]
+}

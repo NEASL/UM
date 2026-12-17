@@ -1,0 +1,23 @@
+{
+  "modules": [
+    { "id": "start", "title": "Start well", "when": "December and January" },
+    { "id": "build", "title": "Build up", "when": "February and March" },
+    { "id": "skills", "title": "Race skills", "when": "March and April" },
+    { "id": "race", "title": "Race time", "when": "May" }
+  ],
+  "lessons": [
+    { "id": "lesson-01", "module": "start", "title": "Easy and hard running", "learn": "Why most runs should feel easy, and how to check it with the talk test.", "due_weeks_to_go": 21, "task": "C-001", "status": "planned" },
+    { "id": "lesson-02", "module": "start", "title": "The long run", "learn": "How to make your longest run grow safely, week by week.", "due_weeks_to_go": 20, "task": "C-002", "status": "planned" },
+    { "id": "lesson-03", "module": "start", "title": "Your paces", "learn": "Your easy, steady and race pace, with a pace calculator.", "due_weeks_to_go": 19, "task": "C-003", "status": "planned" },
+    { "id": "lesson-04", "module": "start", "title": "Strength and mobility", "learn": "Simple gym work that protects your knees and hips.", "due_weeks_to_go": 18, "task": "C-004", "status": "planned" },
+    { "id": "lesson-05", "module": "build", "title": "Faster runs", "learn": "Steady runs and short fast parts: what they are and how to do them.", "due_weeks_to_go": 16, "task": "C-005", "status": "planned" },
+    { "id": "lesson-06", "module": "build", "title": "Rest and recovery", "learn": "Sleep, rest days and lighter weeks, and why they make you stronger.", "due_weeks_to_go": 15, "task": "C-006", "status": "planned" },
+    { "id": "lesson-07", "module": "build", "title": "Pain and illness", "learn": "Which pain is normal, and when to stop and see a physio.", "due_weeks_to_go": 14, "task": "C-007", "status": "planned" },
+    { "id": "lesson-08", "module": "build", "title": "Food and drink", "learn": "What to eat and drink before and during long runs.", "due_weeks_to_go": 12, "task": "C-008", "status": "planned" },
+    { "id": "lesson-09", "module": "skills", "title": "Your test race", "learn": "How to race a half marathon in March and use it to set your goal time.", "due_weeks_to_go": 10, "task": "C-009", "status": "planned" },
+    { "id": "lesson-10", "module": "skills", "title": "Shoes, kit and warm weather", "learn": "What to wear, and how to run well when it is warm in May.", "due_weeks_to_go": 7, "task": "C-010", "status": "planned" },
+    { "id": "lesson-11", "module": "race", "title": "Rest before the race", "learn": "Why you run less in the last three weeks, and how much less.", "due_weeks_to_go": 4, "task": "C-011", "status": "planned" },
+    { "id": "lesson-12", "module": "race", "title": "Race week and race day", "learn": "A tick list for race week, a plan for race morning and your pace plan.", "due_weeks_to_go": 2, "task": "C-012", "status": "planned" },
+    { "id": "lesson-13", "module": "race", "title": "After the race", "learn": "How to recover in the days and weeks after the marathon.", "due_weeks_to_go": 1, "task": "C-013", "status": "planned" }
+  ]
+}

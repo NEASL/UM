@@ -1,0 +1,21 @@
+{
+  "goals": [
+    { "label": "Goal A", "time": "3:30:00", "pace": "4:59", "note": "A stretch goal. The test race in March decides." },
+    { "label": "Goal B", "time": "3:59:00", "pace": "5:40", "note": "A strong first marathon." },
+    { "label": "Goal C", "time": "4:30:00", "pace": "6:24", "note": "Finish healthy and happy." }
+  ],
+  "months": [
+    { "month": "December", "phase": "Start", "long_run_km": 12, "goal": "Run three times a week. Find your easy pace: you can still talk in full sentences." },
+    { "month": "January", "phase": "Base", "long_run_km": 16, "goal": "Run 16 km at an easy pace. Add one steady run each week." },
+    { "month": "February", "phase": "Build", "long_run_km": 21, "goal": "Run the half marathon distance, 21 km, at an easy pace." },
+    { "month": "March", "phase": "Build", "long_run_km": 28, "goal": "Run 28 km. At the end of the month, race a half marathon as a test." },
+    { "month": "April", "phase": "Peak", "long_run_km": 32, "goal": "Run 30 to 32 km two times. Practise your race pace, food and kit." },
+    { "month": "May", "phase": "Rest and race", "long_run_km": 42.2, "goal": "Run less so your legs are fresh. Race on Sun 23 May 2027." }
+  ],
+  "week": [
+    { "title": "Easy run", "text": "30 to 50 minutes. You can talk in full sentences." },
+    { "title": "Harder run", "text": "One a week. A steady run, or short fast parts with easy running between them." },
+    { "title": "Long run", "text": "Slow and steady. A bit longer most weeks. Every third or fourth week is shorter, so you recover." },
+    { "title": "Gym", "text": "Legs, hips and core, once or twice a week." }
+  ]
+}
