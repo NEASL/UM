@@ -22,39 +22,57 @@
   "months": [
     {
       "month": "December",
-      "phase": "Start again",
-      "long_run_km": 8,
-      "goal": "Start again gently. Run 2 or 3 times a week, short and very easy. Walk breaks are fine."
+      "phase": "Get ready",
+      "long_run_km": 0,
+      "goal": "Learn and get ready. Real running starts in January.",
+      "week": [
+        {
+          "title": "Learn",
+          "text": "Read this week's lessons. No runs yet: real running starts in January."
+        },
+        {
+          "title": "Gym",
+          "text": "Legs, hips and core, once or twice a week."
+        },
+        {
+          "title": "Walk",
+          "text": "Walk often, so your legs are ready for January."
+        },
+        {
+          "title": "Get ready",
+          "text": "Shoes that fit, warm running clothes and a watch that records your runs."
+        }
+      ]
     },
     {
       "month": "January",
       "phase": "Easy return",
       "long_run_km": 12,
-      "goal": "Run 3 times a week, all easy. No hard runs yet. Let the long run grow slowly to 12 km."
+      "goal": "Run 3 easy runs a week and build the long run to 12 km."
     },
     {
       "month": "February",
       "phase": "Base",
       "long_run_km": 18,
-      "goal": "Add one harder run each week. Let the long run grow to 18 km."
+      "goal": "Add one harder run a week and build the long run to 18 km."
     },
     {
       "month": "March",
       "phase": "Build",
       "long_run_km": 25,
-      "goal": "Let the long run grow to 25 km. At the end of the month, race a half marathon as a test."
+      "goal": "Build the long run to 25 km and race a test half marathon."
     },
     {
       "month": "April",
       "phase": "Peak",
       "long_run_km": 32,
-      "goal": "Run 30 to 32 km two times. Practise your race pace, food, drinks and kit."
+      "goal": "Run 30 to 32 km twice and practise your race pace, food and kit."
     },
     {
       "month": "May",
       "phase": "Rest and race",
       "long_run_km": 42.2,
-      "goal": "Run less so your legs are fresh. Race on Sun 23 May 2027."
+      "goal": "Run less, rest well and race on Sun 23 May 2027."
     }
   ],
   "week": [

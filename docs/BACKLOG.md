@@ -22,7 +22,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 ## Analysis
 
 - [ ] A-001 · First look at your training, and build the "My data" charts · due: 21 weeks to go · data: the first export in personal/raw/ · done when: scripts build activities.csv and training.json, and the analysis section shows the tiles, charts and a first finding as in docs/CONTENT_GUIDE.md
-- [ ] A-002 · December check: a gentle start and an 8 km long run · due: 20 weeks to go · data: exports up to the end of December · done when: a finding says how December went against the plan
+- [ ] A-002 · The first two weeks of running: are the easy runs truly easy? · due: 18 weeks to go · data: exports with the first runs of January · done when: a finding gives the runner's easy pace and easy heart rate, ready for the coach to use in lessons
 - [ ] A-003 · January check: easy runs and a 12 km long run · due: 16 weeks to go · data: exports up to the end of January · done when: a finding says how January went, and if the easy runs were truly easy
 - [ ] A-004 · February check: the first harder runs and an 18 km long run · due: 12 weeks to go · data: exports up to the end of February · done when: a finding says how February went against the plan
 - [ ] A-005 · Test half marathon: which goal fits · due: 7 weeks to go · data: the export with the test race · done when: a finding shows the test time next to goals A, B and C, and the owner is asked to pick one

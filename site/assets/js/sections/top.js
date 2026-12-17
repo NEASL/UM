@@ -31,14 +31,16 @@ export function renderTop({ race, plan, syllabus }) {
     byId("top-weeks").textContent = days === 0 ? "Race day" : "The race is over. Well done.";
   }
   byId("top-phase").textContent = `Today · ${month.month} · ${month.phase}`;
-  byId("top-long").textContent = month === plan.months.at(-1) ? "Race: 42.195 km" : `${month.long_run_km} km`;
+  byId("top-long").textContent = month === plan.months.at(-1) ? "Race: 42.195 km"
+    : month.long_run_km ? `${month.long_run_km} km` : "No runs yet";
   byId("top-start-note").textContent = start.status === "confirmed"
     ? `Start at ${start.text}, Amsterdam time.`
     : `Start at ${start.text}, Amsterdam time. ${start.note}`;
 
   byId("top-week-badge").textContent = days > 0 ? `${plural(weeks, "week")} to go` : "Race";
   byId("top-goal").textContent = `${month.month}: ${month.goal}`;
-  byId("top-week").replaceChildren(...plan.week.map((w) => row(w.title, w.text)));
+  // A month can have its own week, for example December, when you learn and get ready.
+  byId("top-week").replaceChildren(...(month.week || plan.week).map((w) => row(w.title, w.text)));
 
   const kinds = Object.fromEntries(syllabus.kinds.map((k) => [k.id, k.title]));
   const numbered = syllabus.lessons.map((lesson, i) => ({ ...lesson, n: i + 1 }));

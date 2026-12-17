@@ -33,8 +33,8 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 
 ## The plan
 
-18. **The long run grows each month: 8, 12, 18, 25, 32 km, then rest in May.** The owner's first idea was 10, 20 and 30 km in January, February and March. The coach made the steps smaller, added a test half marathon at the end of March, a peak in April and a lighter May. Reason: a first marathon needs slow, safe growth. (Changed at 22 weeks to go: the owner has not run for a while and wants a gentle January, so December and January start lower.)
-19. **Three runs a week** and 1 or 2 gym sessions. January has easy runs only. The harder run starts in February. Every third or fourth week is lighter.
+18. **The long run grows each month: 12, 18, 25, 32 km from January to April, then rest in May.** The owner's first idea was 10, 20 and 30 km in January, February and March. The coach made the steps smaller, added a test half marathon at the end of March, a peak in April and a lighter May. Reason: a first marathon needs slow, safe growth. (Changed at 22 weeks to go: the owner has not run for a while and wants a gentle January, so December and January start lower. Changed again at 22 weeks to go: the plan starts in January, so December has no runs.)
+19. **Three runs a week** and 1 or 2 gym sessions, from January. December is for learning, gym and walks, with no runs. January has easy runs only. The harder run starts in February. Every third or fourth week is lighter.
 20. **Goals: A 3:30 (stretch), B 3:59, C under 4:30.** The test half marathon in March decides which goal to race for.
 
 ## Writing
@@ -60,4 +60,6 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 30. **iPhone first.** The page is built and tested for an iPhone in one hand, then tablet and desktop.
 31. **Commit messages never mention the session, the AI or its tools.** No session links, no `Co-Authored-By`, no "Generated with". The owner asked for this. A commit-msg hook cleans each message, and `make push` and `make check` refuse a commit that still has such a line.
 32. **Runs stop at once when there is nothing to do.** `make anything-new` says YES or NO first. A data run only works when there is new data or a request. A coach run only works when lessons are due. Reason: the runs are scheduled, and a run with nothing to do should cost nothing.
-33. **Rhythm: coach twice a week (two lessons each time), data once a week, maintain once a week.** The data run stops at once when there is no new data. Reason: the owner's choice.
+33. **Rhythm: coach on Monday and Thursday nights (two lessons each time), data on Friday, maintain on Sunday.** The data run stops at once when there is no new data. Reason: the owner's choice.
+34. **The plan starts in January. December is for learning.** Lessons start in December; real running starts in January. Each month has one clean, simple goal, and `make check` keeps it short. Reason: the owner's choice.
+35. **Lessons use the runner's own data when it helps.** A lesson on pace, distance, heart rate, the long run, the goals or the race uses the real numbers from `training.json` and the findings. If the runner is behind the plan, the lesson gives the safe next step, never "catch up". Reason: the owner wants lessons that fit them and are realistic.

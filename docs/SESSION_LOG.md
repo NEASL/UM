@@ -38,3 +38,10 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - The last lesson part is now "Take it with you": homework only in practice lessons. make check tests the new part.
 - The race-week section and task C-002 now point to lessons 79 and 82.
 - The one time Pages setup left the README: the site is live.
+
+## Run 006 · maintain · 22 weeks to go
+
+- The plan starts in January: December is for learning and getting ready, with its own week on the page. Real running starts in January.
+- Each month has one short, simple goal. make check keeps it to 14 words and checks the learning month.
+- Lessons now use the runner's own data when it helps, and stay realistic: the coach and data prompts, the template and the rules say how.
+- The first 12 lessons are in a new order: no running lessons before January. A-002 now checks the first two weeks of running.

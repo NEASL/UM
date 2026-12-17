@@ -47,14 +47,23 @@
     {
       "id": "lesson-01",
       "module": "return",
-      "kind": "practice",
-      "title": "Start again, gently",
-      "learn": "How to come back after a break: short easy runs, walk breaks, and a little more each week.",
+      "kind": "mindset",
+      "title": "Your why",
+      "learn": "Why you are running this marathon, and how a clear reason carries you through cold and busy weeks.",
       "due_weeks_to_go": 21,
       "status": "planned"
     },
     {
       "id": "lesson-02",
+      "module": "return",
+      "kind": "practice",
+      "title": "Winter running",
+      "learn": "What to wear in the cold and the dark, so you are ready when the runs start in January.",
+      "due_weeks_to_go": 21,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-03",
       "module": "return",
       "kind": "science",
       "title": "Why easy running works",
@@ -63,52 +72,25 @@
       "status": "planned"
     },
     {
-      "id": "lesson-03",
-      "module": "return",
-      "kind": "mindset",
-      "title": "Your why",
-      "learn": "Why you are running this marathon, and how a clear reason carries you through cold and busy weeks.",
-      "due_weeks_to_go": 21,
-      "status": "planned"
-    },
-    {
       "id": "lesson-04",
       "module": "return",
       "kind": "practice",
-      "title": "Find your easy pace",
-      "learn": "The talk test, and what your heart rate says, so your easy runs are truly easy.",
+      "title": "Strength for runners",
+      "learn": "A short gym routine for your hips, knees, calves and core. Start it now, before the runs.",
       "due_weeks_to_go": 21,
       "status": "planned"
     },
     {
       "id": "lesson-05",
       "module": "return",
-      "kind": "science",
-      "title": "The physics of a running step",
-      "learn": "How much force goes through your legs on each step, and why soft, quick steps help.",
+      "kind": "practice",
+      "title": "Start again, gently",
+      "learn": "Your first runs in January: short and easy, with walk breaks, and a little more each week.",
       "due_weeks_to_go": 20,
       "status": "planned"
     },
     {
       "id": "lesson-06",
-      "module": "return",
-      "kind": "mindset",
-      "title": "Show up, not show off",
-      "learn": "Why many normal weeks beat a few heroic ones, and how to keep going when life gets busy.",
-      "due_weeks_to_go": 20,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-07",
-      "module": "return",
-      "kind": "practice",
-      "title": "Winter running",
-      "learn": "What to wear in the cold and the dark, so your runs stay easy, warm and safe.",
-      "due_weeks_to_go": 20,
-      "status": "planned"
-    },
-    {
-      "id": "lesson-08",
       "module": "return",
       "kind": "science",
       "title": "How training makes you fitter",
@@ -117,20 +99,38 @@
       "status": "planned"
     },
     {
-      "id": "lesson-09",
+      "id": "lesson-07",
+      "module": "return",
+      "kind": "practice",
+      "title": "Find your easy pace",
+      "learn": "The talk test and your heart rate, so easy runs are truly easy. Your own data shows your pace.",
+      "due_weeks_to_go": 20,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-08",
       "module": "return",
       "kind": "mindset",
-      "title": "Small wins",
-      "learn": "How to turn a big goal into small steps you can win every week.",
+      "title": "Show up, not show off",
+      "learn": "Why many normal weeks beat a few heroic ones, and how to keep going when life gets busy.",
+      "due_weeks_to_go": 20,
+      "status": "planned"
+    },
+    {
+      "id": "lesson-09",
+      "module": "return",
+      "kind": "science",
+      "title": "The physics of a running step",
+      "learn": "How much force goes through your legs on each step, and why soft, quick steps help.",
       "due_weeks_to_go": 19,
       "status": "planned"
     },
     {
       "id": "lesson-10",
       "module": "return",
-      "kind": "practice",
-      "title": "Strength for runners",
-      "learn": "A short gym routine for your hips, knees, calves and core.",
+      "kind": "mindset",
+      "title": "Small wins",
+      "learn": "How to turn a big goal into small steps you can win every week.",
       "due_weeks_to_go": 19,
       "status": "planned"
     },

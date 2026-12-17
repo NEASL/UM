@@ -75,7 +75,18 @@ A section script is named after its section id, and `site/assets/js/main.js` loa
 
 The coach may improve a planned lesson: its title, learn line, kind, module or week, to fit the runner and the data. Keep the rules above. A live lesson keeps its id and place forever.
 
-Fit the lesson to the plan month: no lesson on hard runs before February, no race pace work in January.
+Fit the lesson to the plan month: December is for learning and getting ready, with no runs. Running starts in January. No lesson on hard runs before February, no race pace work in January.
+
+## The plan
+
+`site/data/plan.json` holds the goals, one entry per month and a normal week. `make check` keeps these rules:
+
+- **One clean, simple goal per month:** one short line, 14 words at most.
+- A month with no runs (`long_run_km` 0) may only come first. December is that month: learn and get ready.
+- The first month with runs goes to 12 km at most. After that the long run grows by 7 km a month at most.
+- A month may have its own `week` (title and text for each item) when its week is not the normal one, like December.
+
+The coach and data runs never change the plan without the owner's yes.
 
 ### The three kinds
 
@@ -94,7 +105,7 @@ Every lesson uses this template, whatever its kind. `make check` fails if a live
 3. **In short:** the main idea in one or two sentences.
 4. **How it works:** the explanation. A drawing, a chart or a calculator if it helps.
 5. **Did you know?** One fun, true fact, with its source in the sources line.
-6. **What it means for you:** this runner, this plan month, and their own data if there is some.
+6. **What it means for you:** this runner, this plan month, and their own data. When the lesson is about pace, distance, heart rate, the long run, the goals or the race, use the runner's real numbers from `site/data/training.json` and the findings. Round them, never invent them, no dates. Behind the plan? Say so kindly and give the safe next step, never "catch up". No data yet? Use the plan's numbers and say the advice gets more personal once data comes in.
 7. **Take it with you:** 1 to 3 short lines. In a practice lesson: small things to do this week. In a science or mindset lesson: something to notice or remember. Many lessons are just to read and enjoy, so never make this feel like homework. Plain list, no tick boxes.
 8. **Sources:** one line with https links.
 9. **Back link** to all lessons.
@@ -105,7 +116,7 @@ How each kind fills the same parts:
 |---|---|---|---|
 | How it works | What happens in the body, with a number | Why the tool works | The steps, with numbers from the plan |
 | Did you know? | A nerdy fact | A fact from research or from great runners | A tip that good runners use |
-| What it means for you | This runner, now | This runner, now | This runner, now |
+| What it means for you | This runner, now, with their data | This runner, now | This runner, now, with their data |
 | Take it with you | One thing to notice or remember | One thought or tool to keep | 1 to 3 things to do this week |
 
 Length: 250 to 900 words, so 2 to 5 minutes to read. `make check` counts.

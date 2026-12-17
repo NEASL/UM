@@ -467,6 +467,10 @@ MONTHS = [
     "November",
     "December",
 ]
+# The runner's longest run so far is 11 km, so the first month with runs stays near it.
+FIRST_LONG_RUN_KM = 12
+# Each month has one clean, simple goal.
+GOAL_WORDS = 14
 
 
 def check_data() -> None:
@@ -520,7 +524,14 @@ def check_data() -> None:
         if MONTHS[(MONTHS.index(a) + 1) % 12] != b:
             fail(f"plan.json: months must follow each other ({a} then {b})")
     runs = [m["long_run_km"] for m in months[:-1]]
-    for a, b in zip(runs, runs[1:], strict=False):
+    # Months with no runs (0 km) may come first: the runner learns and gets ready.
+    # The first month with runs starts low, then the long run grows step by step.
+    running = [km for km in runs if km > 0]
+    if runs[: len(runs) - len(running)] != [0] * (len(runs) - len(running)):
+        fail("plan.json: a month with no runs (0 km) may only come before the first month with runs")
+    if running and running[0] > FIRST_LONG_RUN_KM:
+        fail(f"plan.json: the first month with runs reaches {running[0]} km. Keep it to {FIRST_LONG_RUN_KM}")
+    for a, b in zip(running, running[1:], strict=False):
         if not 0 <= b - a <= 7:
             fail(f"plan.json: the long run grows from {a} to {b} km in one month. Keep it between 0 and 7 km")
     if months[-1]["long_run_km"] != round(facts["distance"]["value"], 1):
@@ -528,6 +539,13 @@ def check_data() -> None:
     for m in months:
         if not (m.get("phase") and m.get("goal")):
             fail(f"plan.json: {m['month']} needs a phase and a goal")
+            continue
+        words = len(m["goal"].split())
+        if words > GOAL_WORDS:
+            fail(f"plan.json: the {m['month']} goal has {words} words. Keep it to {GOAL_WORDS}")
+        for item in m.get("week", []):
+            if set(item) != {"title", "text"}:
+                fail(f"plan.json: each item of the {m['month']} week needs exactly a title and a text")
 
     syllabus = read_json(DATA / "syllabus.json")
     check_syllabus(syllabus, parser)

@@ -11,9 +11,9 @@ This repo is a website that gets one runner ready for a marathon: healthy, confi
 | Start time | Not confirmed. It was 10:30 in 2026. See `site/data/race.json` |
 | Goal | A: 3:30 (stretch) · B: 3:59 · C: under 4:30. The test half marathon at the end of March decides |
 | Runner | First marathon. Has not run for a while. Longest run ever: 11 km. Fit, does gym work. Mild knee pain now and then |
-| Plan | Start again gently. January is easy, with no hard runs. The long run grows each month: 8, 12, 18, 25, 32 km, then rest in May. See `site/data/plan.json` |
+| Plan | December is for learning and getting ready: no runs yet. Running starts in January, all easy. The long run grows each month: 12, 18, 25, 32 km, then rest in May. Each month has one simple goal. See `site/data/plan.json` |
 | Week | 3 runs (easy, harder from February, long) and 1 or 2 gym sessions |
-| Lessons | Four a week, 88 in all. Many are just to read and enjoy. Three kinds, mixed: science, mindset, practice. See `site/data/syllabus.json` |
+| Lessons | Four a week, 88 in all. Many are just to read and enjoy. They use the runner's own data when it helps, so the advice is real and fits. Three kinds, mixed: science, mindset, practice. See `site/data/syllabus.json` |
 | Data | The runner's own Fitbit exports only. The site shows them as clean charts |
 | Site | https://neasl.github.io/UM/ (built from `site/`, published from `main`) |
 | Language | English only, plain and simple. Amsterdam time, km, min per km, 24 hour clock |

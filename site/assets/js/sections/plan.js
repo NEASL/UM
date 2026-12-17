@@ -56,7 +56,8 @@ export function renderPlan({ plan, race }) {
         h("span", { class: "month-phase", text: m === now ? `${m.phase} · now` : m.phase })),
       h("div", {},
         h("p", { class: "month-goal", text: m.goal }),
-        h("span", { class: "month-km", text: m.month === plan.months.at(-1).month ? "Race: 42.195 km" : `Longest run: ${m.long_run_km} km` })))));
+        h("span", { class: "month-km", text: m.month === plan.months.at(-1).month ? "Race: 42.195 km"
+          : m.long_run_km ? `Longest run: ${m.long_run_km} km` : "No runs yet" })))));
 
   document.getElementById("plan-week").replaceChildren(...plan.week.map((w) =>
     h("li", {}, h("strong", { text: `${w.title}. ` }), w.text)));

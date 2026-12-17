@@ -32,6 +32,7 @@ Read the notes in the new data before anything else.
 2. Compare with the plan month in `site/data/plan.json`: runs per week, the long run, the easy pace, the gym.
 3. Look for what matters: the long run is growing, or not; easy runs are too fast; a week much bigger than the one before; notes about the knee.
 4. Never count by hand. Every number on the site comes from a script.
+5. The coach uses `training.json` and your findings to fit each lesson to the runner. Keep them correct and current, and write each finding so the coach can use it: the number, and what it means for the coming weeks.
 
 ## 5. Show it
 
