@@ -53,3 +53,11 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - A ready lesson opens as a reading page. It was designed with a sample lesson in a scratch copy, which was not committed.
 - make check now tests the views, the type scale, the weights, the spacing and the font preload. Two new entries in docs/ISSUES.md.
 - Tested in Chromium only. M-002 (Safari's engine) matters more now; M-006 watches the 400 KB limit.
+
+## Run 008 · maintain · 22 weeks to go
+
+- Got the agent system ready for the coming runs. AGENTS.md section 11 says where each run leaves notes for the others: tasks in the right lane, issues, questions and ideas.
+- The coach and data prompts now read the "Remember" lines in docs/ISSUES.md, and say how to hand off what they see.
+- One helper, drawAtWidth() in lib/dom.js, draws every chart at the right width, also in a hidden tab. make check stops a chart drawn without it.
+- A calculator part (calc) for lessons, ready for the pace calculator in lesson 28.
+- A full data run and a calculator were tested in a scratch copy, not committed: tiles, charts, tables and a finding fit the new design.
