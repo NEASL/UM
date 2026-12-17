@@ -40,3 +40,7 @@ Choices that shape this repo, with the reason. Change one only with the owner's 
 ## Writing
 
 21. **Plain English for a non native reader.** Short sentences, no jargon, no long or middle dashes. A list of banned words lives in `scripts/validate.py`. Running words are explained the first time.
+
+## The repo history
+
+22. **The first commit stays as it is.** It shows the owner's personal email as its author. The owner chose not to rewrite the history (22 weeks to go). Every later commit uses a noreply address, and `make push` stops any commit that does not.

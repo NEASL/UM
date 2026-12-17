@@ -52,7 +52,7 @@ None.
 
 ## Questions for me
 
-- The first commit in this repo shows your personal email as its author. May I replace that one commit with a clean copy and force push `main` once? This rewrites the history of the repo. Asked at 22 weeks to go.
+None.
 
 ## Last 3 log entries
 
