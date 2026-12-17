@@ -1,0 +1,6 @@
+# Tool caches and scratch files never go in the repo.
+__pycache__/
+.ruff_cache/
+.venv/
+.DS_Store
+*.swp

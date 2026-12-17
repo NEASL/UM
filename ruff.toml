@@ -1,0 +1,6 @@
+# Settings for ruff, the Python checker used by `make check`.
+line-length = 110
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]

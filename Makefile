@@ -1,0 +1,34 @@
+# Road to Utrecht · every command an agent or a person needs. Run: make help
+PYTHON ?= python3
+RUFF_VERSION := 0.17.7
+RUN ?=
+
+.PHONY: help setup serve check next status push
+
+help: ## Show the commands
+	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-7s %s\n", $$1, $$2}'
+
+setup: ## Install the check tool (ruff). Run once per session
+	@$(PYTHON) -m pip install --quiet "ruff==$(RUFF_VERSION)"
+	@echo "ruff $(RUFF_VERSION) is installed."
+
+serve: ## Preview the site at http://localhost:8000
+	cd site && $(PYTHON) -m http.server 8000
+
+check: ## Run every check. The deploy runs the same checks
+	@$(PYTHON) -m ruff --version >/dev/null 2>&1 || { echo "ruff is missing. Run: make setup"; exit 1; }
+	@echo "Python code:"
+	@$(PYTHON) -m ruff check --quiet scripts
+	@$(PYTHON) -m ruff format --check --quiet scripts
+	@echo "  ruff               ok"
+	@echo "Repository:"
+	@cd scripts && $(PYTHON) validate.py
+
+next: ## Show the next tasks: make next RUN=coach, RUN=data or RUN=maintain
+	@cd scripts && $(PYTHON) next.py $(RUN)
+
+status: ## Rewrite docs/STATUS.md
+	@cd scripts && $(PYTHON) status.py
+
+push: ## Check, refresh the status and push to main
+	@cd scripts && $(PYTHON) push.py
