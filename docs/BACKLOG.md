@@ -35,6 +35,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 - [ ] M-003 · Add a check for outside links that no longer work · due: 16 weeks to go · done when: a script lists broken outside links and the maintain run fixes them
 - [ ] M-004 · Review the agent system after the first five runs · due: 17 weeks to go · done when: the session log is read, and the prompts, templates and checks are sharpened where runs lost time or made mistakes
 - [ ] M-005 · Print view for race day · due: 1 week to go · done when: the race-week section prints on one page with the pace plan
+- [ ] M-006 · Keep site/ under 400 KB as the lessons grow · due: 12 weeks to go · done when: the size of a real lesson is measured, the 88 lessons are shown to fit, or a fix is made (for example the Inter file without optical sizes, about 25 KB less) and written in docs/DECISIONS.md
 
 ## Questions for me
 

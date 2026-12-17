@@ -102,17 +102,17 @@ docs/
   BACKLOG.md           tasks in four lanes, questions for the owner, ideas
   ISSUES.md            technical problems, their fixes, and what to remember
   DECISIONS.md         choices that shape the repo, with the reason
-  DESIGN_SYSTEM.md     the locked design: colours, font, spacing, parts, charts
+  DESIGN_SYSTEM.md     the locked design: colours, font, type scale, spacing, views, parts, charts
   CONTENT_GUIDE.md     voice, the sections, the lesson and finding templates
   DATA_GUIDE.md        personal data: what to upload, formats, privacy, the data run
   DATA_LOG.md          which data files arrived (no raw values)
   SOURCES.md           every fact with its source
 site/                  everything that is published, exactly as it is
-  index.html           the page: 8 fixed sections, each between section comments
+  index.html           the page: 8 fixed sections in 5 views, each between section comments
   assets/css/style.css all styles; colour tokens at the top
   assets/js/main.js    loads the data and starts each section
   assets/js/theme.js   light and dark theme
-  assets/js/lib/       shared helpers: time.js, store.js, dom.js
+  assets/js/lib/       shared helpers: time.js, store.js, dom.js, views.js (one view at a time)
   assets/js/sections/  one file per section that needs code, named after the section id
   assets/fonts/        the one font and its licence
   data/                race.json, plan.json, syllabus.json, changelog.json, later training.json

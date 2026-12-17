@@ -49,18 +49,20 @@ Every lesson and every line on the site sounds like the same coach: calm, warm, 
 
 The page has 8 fixed sections, in this order. Each one sits between `<!-- section: id -->` and `<!-- /section: id -->` in `site/index.html`. Never rename, remove or reorder them.
 
-| # | Id | Title on the page | Filled by | Data |
-|---|---|---|---|---|
-| 1 | `top` | Today | `sections/top.js` | `race.json`, `plan.json`, `syllabus.json` |
-| 2 | `whats-new` | What's new | `sections/whats-new.js` | `changelog.json` |
-| 3 | `race` | The race | `sections/race.js` | `race.json` |
-| 4 | `plan` | The plan | `sections/plan.js` | `plan.json` |
-| 5 | `analysis` | My data | Data run: charts in `sections/analysis.js`, findings in HTML | `training.json` |
-| 6 | `guide` | Lessons | `sections/guide.js` and one article per ready lesson | `syllabus.json` |
-| 7 | `race-week` | Race week | Coach run, with lessons 79 and 82 | `plan.json` |
-| 8 | `sources` | About this site | HTML only | |
+The sections are grouped in five views, like the pages of an app. One view shows at a time, and each section has `data-view` with the id of its view. The tabs, the views and how links work are in `docs/DESIGN_SYSTEM.md`, under "Navigation".
 
-A section script is named after its section id, and `site/assets/js/main.js` loads it. A new data file is added to the `DATA` list in `main.js`.
+| # | Id | Title on the page | View (tab) | Filled by | Data |
+|---|---|---|---|---|---|
+| 1 | `top` | Today | Today | `sections/top.js` | `race.json`, `plan.json`, `syllabus.json` |
+| 2 | `whats-new` | What's new | Today | `sections/whats-new.js` | `changelog.json` |
+| 3 | `race` | The race | Race | `sections/race.js` | `race.json` |
+| 4 | `plan` | The plan | Plan | `sections/plan.js` | `plan.json` |
+| 5 | `analysis` | My data | My data | Data run: charts in `sections/analysis.js`, findings in HTML | `training.json` |
+| 6 | `guide` | Lessons | Lessons | `sections/guide.js` and one article per ready lesson | `syllabus.json` |
+| 7 | `race-week` | Race week | Race | Coach run, with lessons 79 and 82 | `plan.json` |
+| 8 | `sources` | About this site | Race | HTML only | |
+
+A section script is named after its section id, and `site/assets/js/main.js` loads it. A new data file is added to the `DATA` list in `main.js`. Any link to an id on the page works: it opens the view that holds it.
 
 ## The syllabus
 
@@ -100,7 +102,7 @@ The coach and data runs never change the plan without the owner's yes.
 
 Every lesson uses this template, whatever its kind. `make check` fails if a live lesson leaves out a part or changes the order.
 
-1. **Eyebrow:** `Lesson N · Kind`. The page adds the reading time.
+1. **Eyebrow:** `Lesson N · Kind`. The page adds the reading time, a link to all lessons at the top and a link to the next ready lesson at the end. A ready lesson opens on its own, as a reading page.
 2. **Title:** the same as in `syllabus.json`.
 3. **In short:** the main idea in one or two sentences.
 4. **How it works:** the explanation. A drawing, a chart or a calculator if it helps.

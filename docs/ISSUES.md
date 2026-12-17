@@ -33,3 +33,15 @@ Each entry: **Problem**, **Fix**, **Remember**.
 - **Problem:** The check job passed, but the deploy job stopped with "Get Pages site failed". GitHub Pages was not yet set to build from GitHub Actions.
 - **Fix:** The owner sets repo settings, Pages, Source to "GitHub Actions". Then run the workflow again from the Actions tab, or push again.
 - **Remember:** The deploy needs that setting. An agent cannot change it. Also keep the actions on their newest main version: an old one gave a warning about Node.js 20.
+
+## A chart in a hidden view was drawn at the wrong size
+
+- **Problem:** The plan chart is drawn when the data loads, often while the Plan view is hidden. A hidden box has no width, so the chart was drawn 260 px wide. On screen it was drawn again when the view opened, but in print it was stretched and its text grew almost three times.
+- **Fix:** `widthOf()` in `site/assets/js/sections/plan.js` uses the width of the column when the box is hidden. The SVG may shrink to fit (`max-width: 100%`), but it never grows.
+- **Remember:** A view that is not shown has no size. Measure the column, not the box, and never let an SVG grow past the size it was drawn at.
+
+## The browser's own jump to an address hid the header
+
+- **Problem:** Opening the page at an address such as `#top` or `#plan`, the browser jumped to that section after the views had started. On a phone this scrolled the header, with the theme button, out of sight.
+- **Fix:** The first section of the open view, and an open lesson, get `scroll-margin-top: 100vh`. The browser's jump then lands at the very top. Links to parts lower in a view, like `#whats-new`, still land on that part.
+- **Remember:** The browser may jump to the address after your code has run. Test every address by loading the page with it, not only by clicking.

@@ -33,7 +33,7 @@ Read `AGENTS.md` first. Its rules come before this file.
 10. A calculator or a drawing goes in `site/assets/js/sections/guide.js`. Use the design tokens and parts. No timers, no tracking.
 11. Set the lesson's status to `"live"` in `site/data/syllabus.json`.
 12. Add one line at the end of `site/data/changelog.json`, linking to `#lesson-NN`.
-13. Look at it with `make serve` at 390 px wide, in light and dark.
+13. Look at it with `make serve` at 390 px wide, in light and dark: open it from the Lessons tab, where it opens as a reading page.
 
 ## 4. Keep the syllabus fresh
 

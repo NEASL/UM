@@ -24,5 +24,6 @@ Lessons add their sources here, one row per source.
 
 | What | Source |
 |---|---|
-| Font: Atkinson Hyperlegible Next, SIL Open Font License | https://www.brailleinstitute.org/freefont/ |
+| Font: Inter 4, SIL Open Font License. The Latin file served by Google Fonts | https://fonts.google.com/specimen/Inter |
+| Font: the Inter project and its licence | https://github.com/rsms/inter |
 | GitHub Pages: free for public repos | https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages |

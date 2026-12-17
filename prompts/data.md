@@ -38,9 +38,9 @@ Read the notes in the new data before anything else.
 
 1. Draw the charts in `site/assets/js/sections/analysis.js`, as listed in `docs/CONTENT_GUIDE.md`. The first data run builds this file and adds `training` to the `DATA` list in `main.js`.
 2. Replace the empty box in the `analysis` section with the charts, and write the findings under them, with the finding template.
-3. Make it clean: few colours, clear labels, the same numbers as a table under each chart.
+3. Make it clean with the parts in `docs/DESIGN_SYSTEM.md`: `stats` for the tiles, `chart-figure` for each chart and `numbers` for its table. Few colours, clear labels, the same numbers as a table under each chart.
 4. Add one line at the end of `site/data/changelog.json`.
-5. Look at it with `make serve` at 390 px wide, in light and dark.
+5. Look at it with `make serve` at 390 px wide, in light and dark, in the My data tab.
 
 ## 6. You may not
 
