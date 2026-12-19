@@ -438,6 +438,11 @@ def check_css() -> None:
     if not stack or not stack.group(1).strip().startswith(f'"{font}"'):
         fail(f'style.css: --font must start with "{font}" (docs/DESIGN_SYSTEM.md)')
     check_type_and_space(rest)
+    for rule in hover_outside_media(css):
+        fail(
+            f"style.css: '{rule}' uses :hover outside @media (hover: hover). "
+            "On a touch screen a tap would leave it on (docs/DESIGN_SYSTEM.md, iPhone and touch)"
+        )
     for url in re.findall(r"url\(\"?([^\")]+)\"?\)", css):
         check_reference("style.css", "src", url, SITE / "assets" / "css", set())
     for theme, i in (("light", 0), ("dark", 1)):
@@ -453,6 +458,25 @@ def check_css() -> None:
         for colour in re.findall(r"#[0-9A-Fa-f]{6}\b", (SITE / name).read_text(encoding="utf-8")):
             if colour.upper() not in allowed:
                 fail(f"{name}: colour {colour} is not a design token")
+
+
+HOVER_MEDIA = re.compile(r"@media[^{]*\(\s*hover\s*:\s*hover\s*\)")
+
+
+def hover_outside_media(css: str) -> list[str]:
+    """Rules with :hover that are not inside @media (hover: hover)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    found, blocks, start = [], [], 0
+    for brace in re.finditer(r"[{}]", css):
+        if brace.group() == "{":
+            prelude = " ".join(css[start : brace.start()].split())
+            if ":hover" in prelude and not any(HOVER_MEDIA.match(block) for block in blocks):
+                found.append(prelude)
+            blocks.append(prelude)
+        elif blocks:
+            blocks.pop()
+        start = brace.end()
+    return found
 
 
 MAX_SIZES = 6

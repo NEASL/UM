@@ -103,7 +103,6 @@ a {
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   transition: color var(--quick) var(--ease), text-decoration-color var(--quick) var(--ease);
 }
-a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-s); }
 [tabindex="-1"]:focus { outline: none; }
 ::selection { background: var(--accent-soft); color: var(--text); }
@@ -143,8 +142,6 @@ input, select, textarea, button { font-family: var(--font); font-size: var(--siz
   content: ""; position: absolute; inset: 6px; border-radius: 50%;
   background: var(--surface-2); transition: background-color var(--quick) var(--ease);
 }
-.theme-toggle:hover { color: var(--text); }
-.theme-toggle:hover::before { background: var(--rule); }
 .theme-toggle svg { position: relative; grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-sun { display: block; }
@@ -238,7 +235,6 @@ main { display: block; flex: 1 0 auto; padding-top: var(--space-5); padding-bott
 .row-link::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--space-2)); border-radius: var(--radius-s); }
 .row-link:focus-visible { outline: none; }
 .row-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 0; }
-.row.has-link:hover .row-link { color: var(--accent); }
 .chevron {
   flex: none; width: 8px; height: 8px; margin-right: var(--space-1);
   border: solid var(--control); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
@@ -340,7 +336,6 @@ a.lesson-title { text-decoration: none; }
 a.lesson-title::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--space-2)); border-radius: var(--radius-s); }
 a.lesson-title:focus-visible { outline: none; }
 a.lesson-title:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 0; }
-.lesson-row:hover a.lesson-title { color: var(--accent); }
 .lesson-learn { display: block; margin-top: var(--space-1); font-size: var(--size-small); line-height: 1.45; color: var(--muted); }
 .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-top: var(--space-2); font-size: var(--size-label); color: var(--muted); }
 .lesson-row .chevron { align-self: center; }
@@ -402,6 +397,15 @@ a.lesson-title:focus-visible::after { outline: 2px solid var(--accent); outline-
 }
 .site-foot p { max-width: none; margin: 0; padding-top: var(--space-5); }
 
+/* hover: only with a mouse. On a touch screen a tap would leave the colour on, so an iPhone gets none. */
+@media (hover: hover) {
+  a:hover { text-decoration-color: currentColor; }
+  .theme-toggle:hover { color: var(--text); }
+  .theme-toggle:hover::before { background: var(--rule); }
+  .row.has-link:hover .row-link { color: var(--accent); }
+  .lesson-row:hover a.lesson-title { color: var(--accent); }
+}
+
 /* iPad and desktop: the header sticks, with the tabs in a row */
 @media (min-width: 720px) {
   :root { --gutter: var(--space-6); }
@@ -419,7 +423,6 @@ a.lesson-title:focus-visible::after { outline: 2px solid var(--accent); outline-
   }
   .tabs ul { display: flex; gap: var(--space-1); max-width: none; height: 100%; }
   .tabs a { height: 100%; min-height: var(--tap); flex-direction: row; padding: 0 var(--space-3); font-size: var(--size-small); }
-  .tabs a:hover { color: var(--text); }
   .tabs a:focus-visible { outline: none; }
   .tabs a:focus-visible > span { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-s); }
   .tabs a[aria-current="page"] { color: var(--text); }
@@ -444,6 +447,10 @@ a.lesson-title:focus-visible::after { outline: 2px solid var(--accent); outline-
   .goal-pace { order: 2; text-align: left; }
   .goal-note { order: 3; margin-top: var(--space-2); }
   .about { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+}
+
+@media (min-width: 720px) and (hover: hover) {
+  .tabs a:hover { color: var(--text); }
 }
 
 /* under 360 px wide: a little less side space */

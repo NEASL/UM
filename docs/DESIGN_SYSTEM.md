@@ -186,6 +186,7 @@ Line icons on a 24 px grid, 1.75 px strokes, round ends, in `currentColor`. They
 - Test at 393 px (iPhone 15), at 320 px (iPhone SE, the smallest), at 768 px (iPad mini) and at 1280 px. The page never scrolls sideways.
 - Use it with one hand: the tabs are in thumb reach, and every tap target is at least 44 px.
 - Form fields are at least 16 px, so Safari does not zoom in when you tap them.
+- Hover colours are for a mouse only: every `:hover` rule sits inside `@media (hover: hover)`. On a touch screen a tap would leave the colour on. `make check` stops a `:hover` rule outside it.
 - The `theme-color` tags in `index.html` use the `--bg` token, so the Safari bar matches the page. Colours in `index.html` must be tokens too.
 - `format-detection` is off, so Safari does not turn numbers into phone links.
 - The colours use `light-dark()`, which needs Safari 17.5 or newer.
