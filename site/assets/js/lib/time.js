@@ -7,11 +7,14 @@ const DAY = 86400000;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
 
-// Today's date in Amsterdam, as UTC midnight of that date.
+// Today's date in Amsterdam, as UTC midnight of that date. The year, month and day are read as
+// separate parts, so the result never depends on how a language writes a date.
 export function amsterdamToday(now = new Date()) {
-  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE })
-    .format(now).split("-").map(Number);
-  return Date.UTC(y, m - 1, d);
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: TIME_ZONE, year: "numeric", month: "numeric", day: "numeric",
+  }).formatToParts(now);
+  const part = (type) => Number(parts.find((p) => p.type === type).value);
+  return Date.UTC(part("year"), part("month") - 1, part("day"));
 }
 
 // Calendar days from today (Amsterdam) to the race date "YYYY-MM-DD".
