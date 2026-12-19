@@ -24,7 +24,9 @@ export function startViews() {
 
   // What an address points to: the view, the element and the lesson to read, if any.
   function resolve(hash) {
-    const id = decodeURIComponent((hash || "").replace(/^#/, ""));
+    let id = (hash || "").replace(/^#/, "");
+    // A link that was cut short cannot be decoded. Then it is read as it is, and opens the first view.
+    try { id = decodeURIComponent(id); } catch (error) { /* keep it as it is */ }
     if (!id) return { view: home, el: null, lesson: null };
     const el = document.getElementById(id);
     const section = el ? el.closest("main > section[data-view]") : null;
