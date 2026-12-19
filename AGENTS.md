@@ -56,9 +56,10 @@ This repo is a website that gets one runner ready for a marathon: healthy, confi
 |---|---|
 | `make anything-new RUN=data` | Gets the newest `main` and says YES or NO: is there work for this run? On NO, the run stops at once. No checks, no commit, no push |
 | `make start RUN=coach` | Starts a run: gets the newest `main`, turns on the git hooks, shows what changed since the last run, runs all checks and shows the next tasks. `RUN` is `coach`, `data` or `maintain` |
-| `make check` | Runs every check: ruff and `scripts/validate.py`. The pre-push hook and the deploy run the same checks |
+| `make check` | Runs every check: ruff, `scripts/validate.py`, and the page in a real browser at iPhone, iPad and desktop size (`scripts/browser.py`). The pre-push hook and the deploy run the same checks |
 | `make next RUN=coach` | Shows the next tasks again |
 | `make status` | Rewrites `docs/STATUS.md` |
+| `make look PAGE=lesson-05` | Saves screenshots of one address, as the runner sees it: iPhone in light and dark, and desktop. They go to a folder outside the repo. Open them and read them |
 | `make serve` | Shows the site at http://localhost:8000 |
 | `make push` | Checks, refreshes the status, cleans commit messages and pushes to `main` |
 
@@ -78,7 +79,7 @@ The owner starts a run with one line, for example: *Read prompts/coach.md and do
 2. **Catch up.** For each change since the last run: new data waits for a data run (say so to the owner if you are not the data run). A new request becomes an R task. An answer under "Questions for me" is acted on, then the question is removed.
 3. **Fix** whatever is broken.
 4. **Work.** Do 1 to 3 tasks, in the order `make start` shows. One finished task beats three half done.
-5. **Look.** Open the site with `make serve` at 390 px wide, in light and dark, in the tab you changed. Read your change as the runner would. No errors in the browser console.
+5. **Look.** Run `make look PAGE=<the address you changed>` and open the screenshots: iPhone in light and dark, and desktop. Read your change as the runner would. `make check` already opens the page in a browser: it taps every tab, follows every link and fails on console errors, sideways scroll and small controls.
 6. **Improve the system.** One small fix to a prompt, template, check or doc, if you found something that slowed you down. A bigger idea goes under "Ideas" in `docs/BACKLOG.md`. Leave notes for the other runs (section 11).
 7. **End.** Never skip this.
    1. Tick each finished task: `- [x] C-001 · title · done: 21 weeks to go`. A lesson is ticked by setting its status to `"live"`.
@@ -124,6 +125,7 @@ scripts/
   common.py            shared helpers: time, backlog, lessons, log, git
   start.py             make start
   validate.py          all checks
+  browser.py           opens the page in headless Chrome for make check, and takes the screenshots for make look
   status.py            writes docs/STATUS.md
   next.py              prints the next tasks for a run
   push.py              the safe push to main

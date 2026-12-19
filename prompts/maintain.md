@@ -14,7 +14,7 @@ Read `AGENTS.md` first. Its rules come before this file.
 
 Spend a few minutes on these before you pick a task:
 
-1. Open the site with `make serve` at 390 px (iPhone), 820 px (iPad) and 1280 px, in light and dark. Tap through the five tabs and use the back button. Look for sideways scroll, small text, small tap targets, broken charts and errors in the browser console.
+1. `make check` already uses the page in a browser at 320, 390, 820 and 1280 px: tabs, links, back button, sideways scroll, tap targets, charts and the console. Look at what it cannot judge: run `make look PAGE=top` (and `plan`, `guide`, `analysis`, `race`) and read the screenshots. Is the text easy to read, the spacing calm, anything odd in dark? `make serve` lets you click around yourself.
 2. Read `docs/STATUS.md`. Is a lesson or task late? Is data waiting?
 3. Do the docs still match the code? `docs/CONTENT_GUIDE.md`, `docs/DESIGN_SYSTEM.md` and the tree in `AGENTS.md` most of all.
 

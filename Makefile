@@ -2,8 +2,10 @@
 PYTHON ?= python3
 RUFF_VERSION := 0.17.7
 RUN ?=
+PAGE ?=
+OUT ?=
 
-.PHONY: help anything-new start setup serve check next status push
+.PHONY: help anything-new start setup serve look check next status push
 
 help: ## Show the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -20,6 +22,9 @@ setup: ## Install the check tool (ruff). Run once per session
 
 serve: ## Preview the site at http://localhost:8000
 	cd site && $(PYTHON) -m http.server 8000
+
+look: ## Screenshots of one address, iPhone and desktop, outside the repo: PAGE=plan or PAGE=lesson-05
+	@cd scripts && $(PYTHON) browser.py look "$(PAGE)" "$(OUT)"
 
 check: ## Run every check. The deploy runs the same checks
 	@$(PYTHON) -m ruff --version >/dev/null 2>&1 || { echo "ruff is missing. Run: make setup"; exit 1; }

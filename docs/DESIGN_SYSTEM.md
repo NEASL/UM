@@ -183,7 +183,8 @@ Line icons on a 24 px grid, 1.75 px strokes, round ends, in `currentColor`. They
 
 ## iPhone and touch
 
-- Test at 393 px (iPhone 15), at 320 px (iPhone SE, the smallest), at 768 px (iPad mini) and at 1280 px. The page never scrolls sideways.
+- `make check` opens the page in a real browser at 390 px (iPhone), 320 px (iPhone SE, the smallest), 820 px (iPad) and 1280 px, in light and dark. It taps every tab and follows every link. It fails on sideways scroll, a control under 44 px, a chart drawn at the wrong size or an error in the console. The page never scrolls sideways.
+- `make look PAGE=<address>` saves screenshots of one address at iPhone and desktop size, so you can read it as the runner does.
 - Use it with one hand: the tabs are in thumb reach, and every tap target is at least 44 px.
 - Form fields are at least 16 px, so Safari does not zoom in when you tap them.
 - Hover colours are for a mouse only: every `:hover` rule sits inside `@media (hover: hover)`. On a touch screen a tap would leave the colour on. `make check` stops a `:hover` rule outside it.

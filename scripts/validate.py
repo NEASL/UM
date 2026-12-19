@@ -13,6 +13,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
+from browser import check_page
 from common import (
     DATA,
     DOCS,
@@ -127,6 +128,7 @@ REQUIRED = [
     "scripts/next.py",
     "scripts/push.py",
     "scripts/start.py",
+    "scripts/browser.py",
     ".githooks/pre-push",
     ".githooks/commit-msg",
     ".github/workflows/deploy.yml",
@@ -1034,6 +1036,15 @@ def check_rules() -> None:
                 fail(f"commit {commit[:7]}: remove '{line.strip()}' from its message (AGENTS.md, rule 14)")
 
 
+# 11. The page in a real browser -------------------------------------------------------------
+
+
+def check_browser() -> None:
+    """Open the page in headless Chrome and use it as a runner would. scripts/browser.py says how."""
+    for problem in check_page():
+        fail(f"browser: {problem}")
+
+
 CHECKS = [
     ("structure", check_structure),
     ("html and links", check_html),
@@ -1046,6 +1057,7 @@ CHECKS = [
     ("no planned dates", check_dates),
     ("privacy", check_privacy),
     ("rules and prompts", check_rules),
+    ("page in a browser", check_browser),
 ]
 
 
