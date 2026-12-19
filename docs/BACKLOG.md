@@ -31,7 +31,7 @@ All work, in four lanes. `make start` and `make next` read this file and print t
 
 ## Maintenance
 
-- [ ] M-001 · Add a browser test that opens the page and fails on errors · due: 19 weeks to go · done when: make check and the deploy open the page at 390 px and 1280 px wide and fail on a console error, a missing section, sideways scroll or a tab that does not open its view
+- [x] M-001 · Add a browser test that opens the page and fails on errors · done: 22 weeks to go
 - [ ] M-002 · Test the page in WebKit, the engine of Safari on iPhone · due: 18 weeks to go · done when: the page is checked in WebKit at iPhone size, light and dark, and every problem found is fixed or listed
 - [ ] M-003 · Add a check for outside links that no longer work · due: 16 weeks to go · done when: a script lists broken outside links and the maintain run fixes them
 - [ ] M-004 · Review the agent system after the first five runs · due: 17 weeks to go · done when: the session log is read, and the prompts, templates and checks are sharpened where runs lost time or made mistakes
@@ -47,3 +47,4 @@ None right now.
 - Make the site work offline, so it opens on race day with no signal.
 - A heart rate zone calculator in the lesson on heart rate, if the data has heart rate.
 - An icon for the iPhone home screen. It needs one PNG file, which `make check` does not allow yet.
+- A soft colour while you tap a row or a tab. On an iPhone a tap shows nothing until the next view opens, because the grey tap flash is turned off. It is a new state in the design, so it needs your yes.

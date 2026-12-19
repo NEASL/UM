@@ -61,3 +61,11 @@ The heading is `## Run NNN · <coach, data or maintain> · N weeks to go`, then 
 - One helper, drawAtWidth() in lib/dom.js, draws every chart at the right width, also in a hidden tab. make check stops a chart drawn without it.
 - A calculator part (calc) for lessons, ready for the pace calculator in lesson 28.
 - A full data run and a calculator were tested in a scratch copy, not committed: tiles, charts, tables and a finding fit the new design.
+
+## Run 009 · maintain · 22 weeks to go
+
+- M-001 is done. `make check` now opens the page in headless Chrome at 390, 320, 820 and 1280 px, in light and dark. It taps every tab and follows every link like the runner would.
+- It fails on console errors, sideways scroll, controls under 44 px, charts drawn at the wrong size and a countdown that differs from `scripts/common.py`. Each check was proven by planting the fault in a scratch copy.
+- It found a real bug, now fixed: a link cut short, like `#%E0%A4%A`, left the page blank.
+- `make look PAGE=lesson-05` saves screenshots for a run to read before it ends. AGENTS.md and the three prompts use it now.
+- iPhone: hover colours only show with a mouse, and the countdown date no longer depends on how a language writes dates. No WebKit here, so M-002 stays open (docs/ISSUES.md).

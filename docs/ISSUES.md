@@ -45,3 +45,27 @@ Each entry: **Problem**, **Fix**, **Remember**.
 - **Problem:** Opening the page at an address such as `#top` or `#plan`, the browser jumped to that section after the views had started. On a phone this scrolled the header, with the theme button, out of sight.
 - **Fix:** The first section of the open view, and an open lesson, get `scroll-margin-top: 100vh`. The browser's jump then lands at the very top. Links to parts lower in a view, like `#whats-new`, still land on that part.
 - **Remember:** The browser may jump to the address after your code has run. Test every address by loading the page with it, not only by clicking.
+
+## A link cut short left the page blank
+
+- **Problem:** An address cut off in the middle of an encoded letter, like `#%E0%A4%A`, made `decodeURIComponent()` throw in `lib/views.js`. The views had started, but none was shown, so the page was empty. Chat apps can cut a link like that.
+- **Fix:** `resolve()` catches the error and reads the address as it is, so an unknown address opens the first view. `make check` now opens such an address in the browser.
+- **Remember:** Code that reads the address must never throw. Anyone can type or paste anything after the `#`.
+
+## A tap left the hover colour on
+
+- **Problem:** On a touch screen a tap also starts hover, and the hover colour can stay after the finger lifts. A row title could stay green after you tapped it.
+- **Fix:** Every `:hover` rule sits inside `@media (hover: hover)`, so only a mouse gets hover colours. `make check` stops a `:hover` rule outside it.
+- **Remember:** Hover is for a mouse. Never put meaning only in a hover style.
+
+## A date read back from text can break
+
+- **Problem:** `amsterdamToday()` in `lib/time.js` wrote today's date in Canadian English (year, month, day with dashes) and cut that text apart. How a language writes a date can change with a browser update, and then the countdown breaks.
+- **Fix:** It asks for the year, the month and the day as separate parts with `formatToParts()`. `make check` now compares the countdown on the page with `scripts/common.py`.
+- **Remember:** Never read a date back from formatted text. Ask for its parts.
+
+## No WebKit in the cloud session (for M-002)
+
+- **Problem:** M-002 asks for a test in WebKit, the engine of Safari on the iPhone. The cloud session has only Chromium, and its setup says not to install other browsers for Playwright.
+- **Fix:** Not yet. `make check` tests in Chrome; M-002 stays open.
+- **Remember:** Test WebKit where it can be installed: a GitHub Actions job with Playwright's WebKit, or Safari in the iOS Simulator on a macOS runner. Keep it out of `make check` if it needs a download.
